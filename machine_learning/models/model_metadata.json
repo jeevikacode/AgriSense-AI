@@ -1,0 +1,22 @@
+{
+  "architecture": "MobileNetV2",
+  "input_size": [
+    224,
+    224
+  ],
+  "pixel_range": "0_255",
+  "classes": [
+    "grape",
+    "maize",
+    "pepper",
+    "potato",
+    "tomato"
+  ],
+  "dataset_splits": {
+    "train": 850,
+    "validation": 0,
+    "test": 150
+  },
+  "test_accuracy": 0.8667,
+  "trained_at_utc": "2026-12-03T06:32:35.310513+00:00"
+}

@@ -1,0 +1,72 @@
+{
+  "maize": {
+    "display_name": "Maize (Corn)",
+    "crop_information": "Versatile warm-season cereal crop grown for grain, silage, and fodder.",
+    "growth_duration": "90 – 120 days",
+    "cultivation_season": "Kharif (June – July) and Rabi / Zaid with irrigation",
+    "harvesting_period": "September – October (Kharif) or February – April (Rabi)"
+  },
+  "tomato": {
+    "display_name": "Tomato",
+    "crop_information": "Warm-season solanaceous vegetable crop grown widely in open fields and polyhouses.",
+    "growth_duration": "90 – 120 days from transplanting",
+    "cultivation_season": "Year-round in mild climates; major plantings in June – July and October – November",
+    "harvesting_period": "60 – 75 days after transplanting, continuing over several pickings"
+  },
+  "potato": {
+    "display_name": "Potato",
+    "crop_information": "Cool-season tuber crop cultivated in well-drained sandy loam to loamy soils.",
+    "growth_duration": "80 – 110 days (varies by early or main-season cultivar)",
+    "cultivation_season": "Rabi (October – November planting in Indian plains) or March – April in hills",
+    "harvesting_period": "January – March (plains) or July – September (hills)"
+  },
+  "pepper": {
+    "display_name": "Pepper (Bell Pepper / Capsicum)",
+    "crop_information": "Warm-season solanaceous vegetable and spice crop suited to fertile, well-drained loam.",
+    "growth_duration": "90 – 120 days from transplanting",
+    "cultivation_season": "August – October and January – February (open field) or year-round under protected cultivation",
+    "harvesting_period": "60 – 75 days after transplanting, harvested across multiple pickings"
+  },
+  "grape": {
+    "display_name": "Grape",
+    "crop_information": "Perennial woody vine crop cultivated for table fruit, raisins, and juice processing.",
+    "growth_duration": "120 – 150 days from pruning to fruit maturity per fruiting cycle",
+    "cultivation_season": "October pruning (fruit pruning) and April pruning (foundation pruning) in tropical India",
+    "harvesting_period": "January – April (main harvest window in peninsular India)"
+  },
+  "rice": {
+    "display_name": "Rice (Paddy)",
+    "crop_information": "Staple cereal crop grown across irrigated wetlands and rainfed lowland fields.",
+    "growth_duration": "100 – 150 days (varies by short-, medium-, or long-duration cultivar)",
+    "cultivation_season": "Kharif (June – November) and Rabi / Navarai in irrigated regions",
+    "harvesting_period": "September – January (main Kharif) or March – May (summer crop)"
+  },
+  "wheat": {
+    "display_name": "Wheat",
+    "crop_information": "Cool-season cereal crop cultivated primarily in well-drained loamy soils.",
+    "growth_duration": "110 – 130 days",
+    "cultivation_season": "Rabi (October – December sowing)",
+    "harvesting_period": "March – April"
+  },
+  "sugarcane": {
+    "display_name": "Sugarcane",
+    "crop_information": "Long-duration tropical grass cultivated for sucrose and jaggery production.",
+    "growth_duration": "10 – 18 months",
+    "cultivation_season": "Main planting in January – March or October – November",
+    "harvesting_period": "December – April"
+  },
+  "cotton": {
+    "display_name": "Cotton",
+    "crop_information": "Major natural fiber cash crop suited to deep black and alluvial soils.",
+    "growth_duration": "150 – 180 days",
+    "cultivation_season": "Kharif (April – July sowing depending on region)",
+    "harvesting_period": "October – January (picked across multiple flushes)"
+  },
+  "jute": {
+    "display_name": "Jute",
+    "crop_information": "Bast fiber cash crop cultivated in warm, humid alluvial plains with high rainfall.",
+    "growth_duration": "120 – 150 days",
+    "cultivation_season": "Kharif / Pre-monsoon (March – May sowing)",
+    "harvesting_period": "July – September (at early pod formation stage for best fiber quality)"
+  }
+}

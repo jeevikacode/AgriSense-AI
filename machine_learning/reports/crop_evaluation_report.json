@@ -1,0 +1,99 @@
+{
+  "test_samples": 150,
+  "class_names": [
+    "grape",
+    "maize",
+    "pepper",
+    "potato",
+    "tomato"
+  ],
+  "accuracy": 0.8667,
+  "macro_precision": 0.8702,
+  "macro_recall": 0.8667,
+  "macro_f1": 0.8665,
+  "weighted_precision": 0.8702,
+  "weighted_recall": 0.8667,
+  "weighted_f1": 0.8665,
+  "per_class_metrics": {
+    "grape": {
+      "precision": 0.9655172413793104,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9491525423728814,
+      "support": 30.0
+    },
+    "maize": {
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9830508474576272,
+      "support": 30.0
+    },
+    "pepper": {
+      "precision": 0.8064516129032258,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.819672131147541,
+      "support": 30.0
+    },
+    "potato": {
+      "precision": 0.7714285714285715,
+      "recall": 0.9,
+      "f1-score": 0.8307692307692308,
+      "support": 30.0
+    },
+    "tomato": {
+      "precision": 0.8076923076923077,
+      "recall": 0.7,
+      "f1-score": 0.75,
+      "support": 30.0
+    },
+    "accuracy": 0.8666666666666667,
+    "macro avg": {
+      "precision": 0.8702179466806831,
+      "recall": 0.8666666666666666,
+      "f1-score": 0.8665289503494561,
+      "support": 150.0
+    },
+    "weighted avg": {
+      "precision": 0.8702179466806831,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8665289503494561,
+      "support": 150.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      28,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      29,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      25,
+      2,
+      3
+    ],
+    [
+      0,
+      0,
+      2,
+      27,
+      1
+    ],
+    [
+      0,
+      0,
+      4,
+      5,
+      21
+    ]
+  ]
+}

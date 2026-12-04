@@ -1,0 +1,41 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*credentials*.json
+*secret*.json
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Raw downloaded datasets & large media/model binaries
+datasets/crop_images/
+datasets/non_vegetable_archive/
+datasets/**/*.jpg
+datasets/**/*.jpeg
+datasets/**/*.png
+datasets/**/*.zip
+datasets/**/*.csv
+machine_learning/models/*.keras
+machine_learning/models/*.h5
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+datasets/

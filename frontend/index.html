@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriSense AI — Smart Agriculture Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">AgriSense AI</span>
+          <span class="brand-tagline" data-i18n="brandTagline">Smart Cultivation Suite</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn sidebar-close" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-group-label" data-i18n="navOverview">Overview</p>
+        <a href="#dashboard-overview" class="nav-link is-active" data-nav="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </svg>
+          <span data-i18n="navDashboard">Dashboard</span>
+        </a>
+
+        <p class="nav-group-label" data-i18n="navModules">Advisory Modules</p>
+        <a href="/crop-identification" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 20h10" />
+            <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z" />
+            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z" />
+          </svg>
+          <span data-i18n="modCropIdTitle">Crop Identification</span>
+        </a>
+        <a href="#modules-section" class="nav-link" data-module-target="disease-detection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="M11 8v6" />
+            <path d="M8 11h6" />
+          </svg>
+          <span data-i18n="modDiseaseTitle">Disease Detection</span>
+        </a>
+        <a href="#modules-section" class="nav-link" data-module-target="soil-analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2 22 1-1h3l9-9" />
+            <path d="M3 21v-3l9-9" />
+            <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+          </svg>
+          <span data-i18n="modSoilTitle">Soil Analysis</span>
+        </a>
+        <a href="#modules-section" class="nav-link" data-module-target="crop-recommendation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22v-7" />
+            <path d="M9 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5v9Z" />
+            <path d="M20 12h-5V3h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2Z" />
+          </svg>
+          <span data-i18n="modCropRecTitle">Crop Recommendation</span>
+        </a>
+        <a href="#advisory-section" class="nav-link" data-advisory-jump="smart-irrigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z" />
+          </svg>
+          <span data-i18n="modIrrigationTitle">Smart Irrigation</span>
+        </a>
+        <a href="#advisory-section" class="nav-link" data-advisory-jump="fertilizer-recommendation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v7.31" />
+            <path d="M14 9.3V2" />
+            <path d="M8.5 2h7" />
+            <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+          </svg>
+          <span data-i18n="modFertilizerTitle">Fertilizer Recommendation</span>
+        </a>
+        <a href="#modules-section" class="nav-link" data-module-target="crop-growth-calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path d="M16 2v4" />
+            <path d="M8 2v4" />
+            <path d="M3 10h18" />
+          </svg>
+          <span data-i18n="modCalendarTitle">Crop Growth Calendar</span>
+        </a>
+        <a href="#modules-section" class="nav-link" data-module-target="market-analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+          <span data-i18n="modMarketTitle">Market Analysis</span>
+        </a>
+        <a href="#modules-section" class="nav-link" data-module-target="farmer-assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span data-i18n="modAssistantTitle">Farmer Assistant</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-footer-title" data-i18n="sidebarFooterTitle">Flask API Workspace</p>
+        <p class="sidebar-footer-note" data-i18n="sidebarFooterNote">Core dashboard ready. Modules will be activated incrementally.</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span class="topbar-project">AgriSense AI</span>
+            <span class="topbar-subtitle" data-i18n="topbarSubtitle">Crop Intelligence &amp; Smart Cultivation Advisory</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="headerHealthPill" class="health-pill is-idle">
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="headerHealthText" data-i18n="healthPillIdle">Backend: Not checked</span>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <section id="dashboard-overview" class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">SMART AGRICULTURE • AI ADVISORY PLATFORM</p>
+            <h1 data-i18n="heroTitle">Welcome to AgriSense AI</h1>
+            <p class="hero-description" data-i18n="heroDescription">
+              Manage crop identification, soil insights, irrigation planning, and cultivation workflows from one unified dashboard.
+            </p>
+          </div>
+
+          <div class="backend-card">
+            <div class="backend-card-header">
+              <span class="backend-label" data-i18n="backendCardTitle">Backend Connection</span>
+              <span class="endpoint-tag">/api/health</span>
+            </div>
+            <button id="statusButton" class="primary-btn" type="button" data-i18n="checkBackendBtn">Check Backend Connection</button>
+            <p id="status" class="status-message" role="status" data-i18n="statusInitial">Not checked yet.</p>
+          </div>
+        </section>
+
+        <section class="summary-section" aria-labelledby="summaryHeading">
+          <div class="section-header">
+            <h2 id="summaryHeading" data-i18n="summaryHeading">Platform Summary</h2>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <div class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg>
+              </div>
+              <div>
+                <p class="summary-label" data-i18n="sumModulesLabel">Advisory Modules</p>
+                <p class="summary-value">9</p>
+                <p class="summary-meta" data-i18n="sumModulesMeta">Planned in roadmap</p>
+              </div>
+            </article>
+
+            <article class="summary-card">
+              <div class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              <div>
+                <p class="summary-label" data-i18n="sumBackendLabel">Flask Backend Status</p>
+                <p id="summaryBackendValue" class="summary-value" data-i18n="sumBackendIdle">Pending Check</p>
+                <p id="summaryBackendMeta" class="summary-meta" data-i18n="sumBackendMetaIdle">Run health check above</p>
+              </div>
+            </article>
+
+            <article class="summary-card">
+              <div class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </div>
+              <div>
+                <p class="summary-label" data-i18n="sumLanguageLabel">Active Language</p>
+                <p id="summaryLanguageValue" class="summary-value">English</p>
+                <p class="summary-meta" data-i18n="sumLanguageMeta">English / தமிழ் supported</p>
+              </div>
+            </article>
+
+            <article class="summary-card">
+              <div class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                </svg>
+              </div>
+              <div>
+                <p class="summary-label" data-i18n="sumDataLabel">Advisory Mode</p>
+                <p id="summaryAdvisoryValue" class="summary-value" data-i18n="sumDataValue">Rule-Based Ready</p>
+                <p id="summaryAdvisoryMeta" class="summary-meta" data-i18n="sumDataMeta">Select a crop below</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="modules-section" class="modules-section" aria-labelledby="modulesHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="modulesHeading" data-i18n="modulesHeading">Agriculture Modules</h2>
+              <p class="section-subtitle" data-i18n="modulesSubtitle">
+                Explore upcoming tools. Each module will be integrated step by step without placeholder predictions.
+              </p>
+            </div>
+          </div>
+
+          <div id="moduleNotice" class="module-notice" role="status" hidden></div>
+
+          <div class="modules-grid">
+            <article class="module-card" data-module="crop-identification" data-href="/crop-identification" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 20h10" />
+                    <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+                    <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z" />
+                    <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z" />
+                  </svg>
+                </div>
+                <span class="status-badge is-active-module" data-i18n="moduleActiveBadge">Module 1 Ready</span>
+              </div>
+              <h3 data-i18n="modCropIdTitle">Crop Identification</h3>
+              <p data-i18n="modCropIdDesc">Identify crop species and varieties from leaf or plant imagery.</p>
+              <a href="/crop-identification" class="module-action module-action-link" data-i18n="openModuleLabel">Open Module</a>
+            </article>
+
+            <article class="module-card" data-module="disease-detection" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                    <path d="M11 8v6" />
+                    <path d="M8 11h6" />
+                  </svg>
+                </div>
+                <span class="status-badge" data-i18n="comingSoon">Coming Soon</span>
+              </div>
+              <h3 data-i18n="modDiseaseTitle">Disease Detection</h3>
+              <p data-i18n="modDiseaseDesc">Detect early signs of plant diseases and leaf stress for timely action.</p>
+              <button type="button" class="module-action" data-i18n="moduleActionLabel">View Status</button>
+            </article>
+
+            <article class="module-card" data-module="soil-analysis" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m2 22 1-1h3l9-9" />
+                    <path d="M3 21v-3l9-9" />
+                    <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                  </svg>
+                </div>
+                <span class="status-badge" data-i18n="comingSoon">Coming Soon</span>
+              </div>
+              <h3 data-i18n="modSoilTitle">Soil Analysis</h3>
+              <p data-i18n="modSoilDesc">Evaluate soil nutrients, pH balance, and organic health indicators.</p>
+              <button type="button" class="module-action" data-i18n="moduleActionLabel">View Status</button>
+            </article>
+
+            <article class="module-card" data-module="crop-recommendation" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22v-7" />
+                    <path d="M9 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5v9Z" />
+                    <path d="M20 12h-5V3h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2Z" />
+                  </svg>
+                </div>
+                <span class="status-badge" data-i18n="comingSoon">Coming Soon</span>
+              </div>
+              <h3 data-i18n="modCropRecTitle">Crop Recommendation</h3>
+              <p data-i18n="modCropRecDesc">Recommend suitable crops based on soil profile and regional climate.</p>
+              <button type="button" class="module-action" data-i18n="moduleActionLabel">View Status</button>
+            </article>
+
+            <article class="module-card" data-module="smart-irrigation" data-href="#advisory-section" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z" />
+                  </svg>
+                </div>
+                <span class="status-badge is-active-module" data-i18n="ruleBasedBadge">Rule-Based Ready</span>
+              </div>
+              <h3 data-i18n="modIrrigationTitle">Smart Irrigation</h3>
+              <p data-i18n="modIrrigationDesc">Plan water schedules efficiently using crop stage and moisture needs.</p>
+              <a href="#advisory-section" class="module-action module-action-link" data-i18n="openAdvisoryBtn">Open Advisory</a>
+            </article>
+
+            <article class="module-card" data-module="fertilizer-recommendation" data-href="#advisory-section" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 2v7.31" />
+                    <path d="M14 9.3V2" />
+                    <path d="M8.5 2h7" />
+                    <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                  </svg>
+                </div>
+                <span class="status-badge is-active-module" data-i18n="ruleBasedBadge">Rule-Based Ready</span>
+              </div>
+              <h3 data-i18n="modFertilizerTitle">Fertilizer Recommendation</h3>
+              <p data-i18n="modFertilizerDesc">Provide balanced NPK and micronutrient guidance for healthy growth.</p>
+              <a href="#advisory-section" class="module-action module-action-link" data-i18n="openAdvisoryBtn">Open Advisory</a>
+            </article>
+
+            <article class="module-card" data-module="crop-growth-calendar" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="4" rx="2" />
+                    <path d="M16 2v4" />
+                    <path d="M8 2v4" />
+                    <path d="M3 10h18" />
+                  </svg>
+                </div>
+                <span class="status-badge" data-i18n="comingSoon">Coming Soon</span>
+              </div>
+              <h3 data-i18n="modCalendarTitle">Crop Growth Calendar</h3>
+              <p data-i18n="modCalendarDesc">Track sowing, vegetative, flowering, and harvest milestones.</p>
+              <button type="button" class="module-action" data-i18n="moduleActionLabel">View Status</button>
+            </article>
+
+            <article class="module-card" data-module="market-analysis" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                  </svg>
+                </div>
+                <span class="status-badge" data-i18n="comingSoon">Coming Soon</span>
+              </div>
+              <h3 data-i18n="modMarketTitle">Market Analysis</h3>
+              <p data-i18n="modMarketDesc">Review verified market trends and mandi pricing once integrated.</p>
+              <button type="button" class="module-action" data-i18n="moduleActionLabel">View Status</button>
+            </article>
+
+            <article class="module-card" data-module="farmer-assistant" tabindex="0">
+              <div class="module-card-top">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <span class="status-badge" data-i18n="comingSoon">Coming Soon</span>
+              </div>
+              <h3 data-i18n="modAssistantTitle">Farmer Assistant</h3>
+              <p data-i18n="modAssistantDesc">Interactive bilingual advisory support in English and Tamil.</p>
+              <button type="button" class="module-action" data-i18n="moduleActionLabel">View Status</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="advisory-section" class="advisory-section" aria-labelledby="advisoryHeading">
+          <div class="section-header advisory-header">
+            <div>
+              <div class="advisory-title-row">
+                <h2 id="advisoryHeading" data-i18n="advisoryHeading">Cultivation, Irrigation &amp; Fertilizer Advisory</h2>
+                <span class="rule-badge" data-i18n="ruleBasedLabel">Rule-Based Guidance (Non-AI)</span>
+              </div>
+              <p class="section-subtitle" data-i18n="advisorySubtitle">
+                Select a crop, growth stage, soil type, and weather condition to view deterministic agronomic rules.
+              </p>
+            </div>
+          </div>
+
+          <div class="advisory-card">
+            <div class="rule-disclaimer-box" role="note">
+              <strong data-i18n="ruleDisclaimerTitle">Rule-Based Advisory Notice:</strong>
+              <span data-i18n="ruleDisclaimerBody">
+                These guidelines come from predefined agronomic rules based on your inputs — they are not AI model predictions or soil-lab prescriptions.
+              </span>
+            </div>
+
+            <form id="advisoryForm" class="advisory-form">
+              <div class="form-field">
+                <label for="advisoryCrop" data-i18n="labelCrop">Select Crop</label>
+                <select id="advisoryCrop" name="crop" required>
+                  <option value="maize">Maize (Corn)</option>
+                  <option value="tomato">Tomato</option>
+                  <option value="potato">Potato</option>
+                  <option value="pepper">Pepper (Bell Pepper / Capsicum)</option>
+                  <option value="grape">Grape</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="advisoryStage" data-i18n="labelStage">Growth Stage</label>
+                <select id="advisoryStage" name="growth_stage" required>
+                  <option value="germination">Land Prep &amp; Germination</option>
+                  <option value="vegetative" selected>Vegetative Growth</option>
+                  <option value="flowering">Flowering &amp; Fruit / Grain Set</option>
+                  <option value="maturity">Maturity &amp; Pre-Harvest</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="advisorySoil" data-i18n="labelSoil">Soil Type</label>
+                <select id="advisorySoil" name="soil_type" required>
+                  <option value="loam" selected>Loamy Soil</option>
+                  <option value="sandy">Sandy / Light Soil</option>
+                  <option value="clay">Clay / Heavy Soil</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="advisoryMoisture" data-i18n="labelMoisture">Weather / Moisture Condition</label>
+                <select id="advisoryMoisture" name="moisture_condition" required>
+                  <option value="normal" selected>Normal Weather</option>
+                  <option value="dry_hot">Dry / Hot Weather</option>
+                  <option value="humid_rainy">Humid / Rainy Weather</option>
+                </select>
+              </div>
+
+              <div class="form-submit-wrap">
+                <button id="advisorySubmitBtn" class="primary-btn" type="submit" data-i18n="advisorySubmitBtn">
+                  Get Rule-Based Advisory
+                </button>
+              </div>
+            </form>
+
+            <p id="advisoryError" class="validation-error" role="alert" hidden></p>
+
+            <div id="advisoryResults" class="advisory-results" hidden>
+              <div class="advisory-meta-bar">
+                <span class="rule-badge" data-i18n="ruleBasedResultTag">Rule-Based Output • Not AI Prediction</span>
+                <div id="appliedRulesList" class="applied-rules-list"></div>
+              </div>
+
+              <div class="advisory-overview-grid">
+                <div class="detail-item">
+                  <span class="detail-label" data-i18n="advCropLabel">Selected Crop</span>
+                  <p id="advCropName" class="detail-value"></p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-i18n="advSeasonLabel">Suitable Season</span>
+                  <p id="advSeasonValue" class="detail-value"></p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-i18n="advDurationLabel">Growth Duration</span>
+                  <p id="advDurationValue" class="detail-value"></p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-i18n="advHarvestLabel">Harvesting Period</span>
+                  <p id="advHarvestValue" class="detail-value"></p>
+                </div>
+                <div class="detail-item detail-item-full">
+                  <span class="detail-label" data-i18n="advSoilPrefLabel">Recommended Soil Profile</span>
+                  <p id="advSoilPrefValue" class="detail-value"></p>
+                </div>
+              </div>
+
+              <div class="advisory-panels-grid">
+                <article class="advisory-subpanel">
+                  <h3 data-i18n="advCultivationHeading">Cultivation Steps</h3>
+                  <ol id="cultivationStepsList" class="cultivation-steps-list"></ol>
+                </article>
+
+                <article class="advisory-subpanel">
+                  <h3 data-i18n="advIrrigationHeading">Irrigation Guidance (Rule-Based)</h3>
+                  <ul class="guidance-list">
+                    <li><strong data-i18n="advCropStageLbl">Crop &amp; Stage Rule:</strong> <span id="advIrrCropStage"></span></li>
+                    <li><strong data-i18n="advStageRuleLbl">Stage Principle:</strong> <span id="advIrrGeneral"></span></li>
+                    <li><strong data-i18n="advSoilAdjLbl">Soil Adjustment:</strong> <span id="advIrrSoil"></span></li>
+                    <li><strong data-i18n="advClimateAdjLbl">Weather Adjustment:</strong> <span id="advIrrClimate"></span></li>
+                  </ul>
+                </article>
+
+                <article class="advisory-subpanel advisory-subpanel-full">
+                  <h3 data-i18n="advFertilizerHeading">Fertilizer Guidance (General Rule-Based)</h3>
+                  <ul class="guidance-list">
+                    <li><strong data-i18n="advFertStageLbl">Stage Nutrient Focus:</strong> <span id="advFertStage"></span></li>
+                    <li><strong data-i18n="advFertCropLbl">General Crop Guideline:</strong> <span id="advFertCrop"></span></li>
+                    <li><strong data-i18n="advFertSoilLbl">Soil Nutrient Rule:</strong> <span id="advFertSoil"></span></li>
+                    <li><strong data-i18n="advFertCautionLbl">Soil-Test Precaution:</strong> <span id="advFertCaution"></span></li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="activity-section" aria-labelledby="activityHeading">
+          <div class="section-header activity-header">
+            <div>
+              <h2 id="activityHeading" data-i18n="activityHeading">Recent Activity</h2>
+              <p class="section-subtitle" data-i18n="activitySubtitle">Live session events recorded in this browser.</p>
+            </div>
+            <button id="clearActivityBtn" class="secondary-btn" type="button" data-i18n="clearActivityBtn">Clear Log</button>
+          </div>
+
+          <div class="activity-panel">
+            <ul id="activityList" class="activity-list"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

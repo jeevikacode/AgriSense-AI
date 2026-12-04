@@ -1,0 +1,6 @@
+actual \ predicted,grape,maize,pepper,potato,tomato
+grape,28,0,0,1,1
+maize,1,29,0,0,0
+pepper,0,0,25,2,3
+potato,0,0,2,27,1
+tomato,0,0,4,5,21
