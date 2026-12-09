@@ -47,18 +47,66 @@ def _is_valid_image(file_path: Path) -> bool:
         return False
 
 
+def _collect_presplit_dir(split_dir: Path, class_names: list[str], min_images: int) -> tuple[list[str], list[int], list[str]]:
+    paths: list[str] = []
+    labels: list[int] = []
+    skipped: list[str] = []
+    for label_idx, cls_name in enumerate(class_names):
+        folder = split_dir / cls_name
+        if not folder.is_dir():
+            raise FileNotFoundError(f"Missing class folder '{cls_name}' in split '{split_dir}'.")
+        valid_count = 0
+        for item in sorted(folder.iterdir()):
+            if item.is_file() and item.suffix.lower() in SUPPORTED_IMAGE_EXTENSIONS:
+                if _is_valid_image(item):
+                    paths.append(str(item))
+                    labels.append(label_idx)
+                    valid_count += 1
+                else:
+                    skipped.append(str(item))
+        if valid_count < min_images:
+            raise ValueError(f"Split '{split_dir.name}/{cls_name}' has only {valid_count} valid images (min {min_images}).")
+    return paths, labels, skipped
+
+
 def discover_and_split_dataset(
     dataset_dir: Path,
-    val_ratio: float = 0.0,
+    val_ratio: float = 0.15,
     test_ratio: float = 0.15,
     random_seed: int = 42,
     min_images_per_class: int = 100,
 ) -> DatasetSplits:
-    """Scan class folders, verify images, and create stratified train/(val)/test splits."""
+    """Scan class folders (or pre-split train/validation/test folders), verify images, and split."""
     if not dataset_dir.is_dir():
         raise FileNotFoundError(
             f"Dataset folder not found: '{dataset_dir}'. "
-            "Place class subfolders (e.g. maize, tomato, potato, pepper, grape) inside this directory."
+            "Place class subfolders (or train/validation/test subfolders) inside this directory."
+        )
+
+    presplit_train = dataset_dir / "train"
+    presplit_val = dataset_dir / "validation"
+    presplit_test = dataset_dir / "test"
+    if presplit_train.is_dir() and presplit_val.is_dir() and presplit_test.is_dir():
+        class_dirs = sorted(
+            path for path in presplit_train.iterdir()
+            if path.is_dir() and not path.name.startswith(".")
+        )
+        if len(class_dirs) < 2:
+            raise ValueError(f"Expected at least 2 class folders in '{presplit_train}', found {len(class_dirs)}.")
+        class_names = [folder.name.strip().lower() for folder in class_dirs]
+        folder_names = [folder.name for folder in class_dirs]
+        train_paths, train_labels, sk_tr = _collect_presplit_dir(presplit_train, folder_names, max(1, int(min_images_per_class * 0.5)))
+        val_paths, val_labels, sk_va = _collect_presplit_dir(presplit_val, folder_names, max(1, int(min_images_per_class * 0.1)))
+        test_paths, test_labels, sk_te = _collect_presplit_dir(presplit_test, folder_names, max(1, int(min_images_per_class * 0.1)))
+        return DatasetSplits(
+            class_names=class_names,
+            train_paths=train_paths,
+            train_labels=train_labels,
+            val_paths=val_paths,
+            val_labels=val_labels,
+            test_paths=test_paths,
+            test_labels=test_labels,
+            skipped_files=sk_tr + sk_va + sk_te,
         )
 
     if val_ratio < 0 or test_ratio <= 0 or (val_ratio + test_ratio) >= 1.0:

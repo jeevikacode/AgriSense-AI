@@ -18,13 +18,17 @@ __pycache__/
 # Raw downloaded datasets & large media/model binaries
 datasets/crop_images/
 datasets/non_vegetable_archive/
+datasets/vegetables_balanced/
+datasets/raw_cache/
 datasets/**/*.jpg
 datasets/**/*.jpeg
 datasets/**/*.png
+datasets/**/*.parquet
 datasets/**/*.zip
 datasets/**/*.csv
 machine_learning/models/*.keras
 machine_learning/models/*.h5
+machine_learning/models/backup_*/
 # Secrets and environment files
 .env
 .env.*

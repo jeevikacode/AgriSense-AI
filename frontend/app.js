@@ -100,9 +100,18 @@ const translations = {
     advFertCropLbl: "General Crop Guideline:",
     advFertSoilLbl: "Soil Nutrient Rule:",
     advFertCautionLbl: "Soil-Test Precaution:",
+    advPestHeading: "Common Pests & Diseases (Reference Advisory • Not Image Detection)",
+    advPestDisclaimer: "Crop-specific reference guide showing common symptoms and preventive measures. This is not image-based disease detection.",
+    advSymptomsLbl: "Symptoms:",
+    advPreventionLbl: "Preventive Measures:",
     advisoryFetchError: "Could not load rule-based advisory from Flask backend.",
+    selectCropPlaceholder: "-- Select a crop --",
+    selectCropPrompt: "No crop selected yet. Choose a crop above or identify a leaf image via Crop Identification to view Smart Irrigation & Fertilizer guidance.",
+    cropRequiredError: "Please select a crop first to view Cultivation, Smart Irrigation & Fertilizer recommendations.",
+    cropSourceManual: "Crop Source: Manually Selected",
+    cropSourceAi: (conf) => (conf !== null && conf !== undefined ? `Crop Source: AI-Identified Crop (${conf}%)` : "Crop Source: AI-Identified Crop"),
     sumDataActiveMeta: (crop) => `Rule-based guidance: ${crop}`,
-    logAdvisoryLoaded: (crop) => `Generated rule-based cultivation, irrigation & fertilizer advisory for ${crop}.`
+    logAdvisoryLoaded: (crop, srcLabel) => `Generated rule-based cultivation, irrigation & fertilizer advisory for ${crop} (${srcLabel}).`
   },
   ta: {
     brandTagline: "ஸ்மார்ட் வேளாண்மை தளம்",
@@ -205,9 +214,18 @@ const translations = {
     advFertCropLbl: "பொது பயிர் வழிகாட்டி:",
     advFertSoilLbl: "மண் ஊட்டச்சத்து விதி:",
     advFertCautionLbl: "மண் பரிசோதனை எச்சரிக்கை:",
+    advPestHeading: "பொதுவான பூச்சிகள் & நோய்கள் (குறிப்பு வழிகாட்டல் • படப் பரிசோதனை அல்ல)",
+    advPestDisclaimer: "பொதுவான அறிகுறிகள் மற்றும் தடுப்பு நடவடிக்கைகளைக் காட்டும் பயிர் குறிப்பு வழிகாட்டல். இது பட-அடிப்படை நோய் கண்டறிதல் அல்ல.",
+    advSymptomsLbl: "அறிகுறிகள்:",
+    advPreventionLbl: "தடுப்பு நடவடிக்கைகள்:",
     advisoryFetchError: "Flask பின்தளத்திலிருந்து விதி-அடிப்படை ஆலோசனையை ஏற்ற முடியவில்லை.",
+    selectCropPlaceholder: "-- பயிரைத் தேர்ந்தெடுக்கவும் --",
+    selectCropPrompt: "இன்னும் பயிர் தேர்ந்தெடுக்கப்படவில்லை. ஸ்மார்ட் நீர்ப்பாசனம் & உர வழிகாட்டலைப் பார்க்க மேலே பயிரைத் தேர்ந்தெடுக்கவும் அல்லது பயிர் அடையாளப் பக்கத்தில் படத்தைச் சரிபார்க்கவும்.",
+    cropRequiredError: "சாகுபடி, நீர்ப்பாசனம் & உரப் பரிந்துரைகளைப் பெற முதலில் ஒரு பயிரைத் தேர்ந்தெடுக்கவும்.",
+    cropSourceManual: "பயிர் மூலம்: கையால் தேர்ந்தெடுக்கப்பட்டது",
+    cropSourceAi: (conf) => (conf !== null && conf !== undefined ? `பயிர் மூலம்: AI அடையாளம் கண்ட பயிர் (${conf}%)` : "பயிர் மூலம்: AI அடையாளம் கண்ட பயிர்"),
     sumDataActiveMeta: (crop) => `விதி-அடிப்படை வழிகாட்டல்: ${crop}`,
-    logAdvisoryLoaded: (crop) => `${crop} பயிருக்கான விதி-அடிப்படை சாகுபடி, நீர்ப்பாசனம் & உர ஆலோசனை பெறப்பட்டது.`
+    logAdvisoryLoaded: (crop, srcLabel) => `${crop} பயிருக்கான விதி-அடிப்படை சாகுபடி, நீர்ப்பாசனம் & உர ஆலோசனை பெறப்பட்டது (${srcLabel}).`
   }
 };
 
@@ -256,7 +274,9 @@ const advisorySoilSelect = document.querySelector("#advisorySoil");
 const advisoryMoistureSelect = document.querySelector("#advisoryMoisture");
 const advisorySubmitBtn = document.querySelector("#advisorySubmitBtn");
 const advisoryError = document.querySelector("#advisoryError");
+const advisorySelectionPrompt = document.querySelector("#advisorySelectionPrompt");
 const advisoryResults = document.querySelector("#advisoryResults");
+const advCropSourceBadge = document.querySelector("#advCropSourceBadge");
 const appliedRulesList = document.querySelector("#appliedRulesList");
 const advCropName = document.querySelector("#advCropName");
 const advSeasonValue = document.querySelector("#advSeasonValue");
@@ -272,8 +292,13 @@ const advFertStage = document.querySelector("#advFertStage");
 const advFertCrop = document.querySelector("#advFertCrop");
 const advFertSoil = document.querySelector("#advFertSoil");
 const advFertCaution = document.querySelector("#advFertCaution");
+const advPestNote = document.querySelector("#advPestNote");
+const pestDiseaseList = document.querySelector("#pestDiseaseList");
 
 let lastAdvisoryPayload = null;
+let selectedCropSource = "manual"; // "manual" | "ai_identified"
+let aiIdentifiedCrop = "";
+let aiIdentifiedConfidence = null;
 
 function formatTime(date) {
   return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -381,6 +406,13 @@ function updateBackendUI() {
 }
 
 function updateModuleNotice() {
+  moduleCards.forEach((card) => {
+    const existing = card.querySelector(".module-inline-status");
+    if (existing) {
+      existing.remove();
+    }
+  });
+
   if (!selectedModuleId) {
     moduleNotice.hidden = true;
     moduleNotice.textContent = "";
@@ -388,8 +420,18 @@ function updateModuleNotice() {
   }
 
   const title = getModuleTitle(selectedModuleId);
-  moduleNotice.textContent = translations[currentLang].moduleNoticeText(title);
+  const noticeText = translations[currentLang].moduleNoticeText(title);
+  moduleNotice.textContent = noticeText;
   moduleNotice.hidden = false;
+
+  const selectedCard = document.querySelector(`.module-card[data-module="${selectedModuleId}"]`);
+  if (selectedCard && !selectedCard.dataset.href) {
+    const inlineNote = document.createElement("div");
+    inlineNote.className = "module-inline-status";
+    inlineNote.setAttribute("role", "status");
+    inlineNote.textContent = noticeText;
+    selectedCard.appendChild(inlineNote);
+  }
 }
 
 function applyLanguage(lang) {
@@ -415,8 +457,15 @@ function applyLanguage(lang) {
   updateBackendUI();
   updateModuleNotice();
   renderActivityLog();
-  if (lastAdvisoryPayload && summaryAdvisoryMeta) {
-    summaryAdvisoryMeta.textContent = t.sumDataActiveMeta(lastAdvisoryPayload.crop_overview.display_name);
+  if (advisoryCropSelect?.options.length && advisoryCropSelect.options[0].value === "") {
+    advisoryCropSelect.options[0].textContent = t.selectCropPlaceholder;
+  }
+  if (lastAdvisoryPayload) {
+    renderSourceBadge(lastAdvisoryPayload.crop_source, lastAdvisoryPayload.ai_confidence);
+    renderPestDiseaseItems(lastAdvisoryPayload.pest_disease_guidance);
+    if (summaryAdvisoryMeta) {
+      summaryAdvisoryMeta.textContent = t.sumDataActiveMeta(lastAdvisoryPayload.crop_overview.display_name);
+    }
   }
 }
 
@@ -487,6 +536,9 @@ moduleCards.forEach((card) => {
       if (!event.target.closest("a")) {
         window.location.href = card.dataset.href;
       }
+      if (card.dataset.href === "#advisory-section") {
+        handleAdvisorySectionJump();
+      }
       return;
     }
     selectModule(card.dataset.module);
@@ -498,6 +550,9 @@ moduleCards.forEach((card) => {
         if (!event.target.closest("a")) {
           event.preventDefault();
           window.location.href = card.dataset.href;
+        }
+        if (card.dataset.href === "#advisory-section") {
+          handleAdvisorySectionJump();
         }
         return;
       }
@@ -512,6 +567,12 @@ navLinks.forEach((link) => {
     const targetModule = link.dataset.moduleTarget;
     if (targetModule) {
       selectModule(targetModule, true);
+    } else if (link.dataset.advisoryJump) {
+      selectedModuleId = null;
+      moduleCards.forEach((card) => card.classList.remove("is-selected"));
+      navLinks.forEach((item) => item.classList.toggle("is-active", item === link));
+      updateModuleNotice();
+      handleAdvisorySectionJump();
     } else {
       selectedModuleId = null;
       moduleCards.forEach((card) => card.classList.remove("is-selected"));
@@ -525,27 +586,77 @@ navLinks.forEach((link) => {
   });
 });
 
-function populateSelectOptions(selectEl, items) {
+function populateSelectOptions(selectEl, items, placeholderText = null) {
   if (!selectEl || !Array.isArray(items) || items.length === 0) {
     return;
   }
   const previousValue = selectEl.value;
   selectEl.innerHTML = "";
+  if (placeholderText !== null) {
+    const placeholderOpt = document.createElement("option");
+    placeholderOpt.value = "";
+    placeholderOpt.textContent = placeholderText;
+    selectEl.appendChild(placeholderOpt);
+  }
   for (const item of items) {
     const option = document.createElement("option");
     option.value = item.id;
     option.textContent = item.label;
     selectEl.appendChild(option);
   }
-  if (items.some((item) => item.id === previousValue)) {
+  if (previousValue && items.some((item) => item.id === previousValue)) {
     selectEl.value = previousValue;
+  } else if (placeholderText !== null) {
+    selectEl.value = "";
+  }
+}
+
+function renderSourceBadge(cropSource, aiConfidence) {
+  if (!advCropSourceBadge) {
+    return;
+  }
+  const t = translations[currentLang];
+  const isAi = cropSource === "ai_identified";
+  advCropSourceBadge.className = isAi ? "source-badge is-ai" : "source-badge is-manual";
+  advCropSourceBadge.textContent = isAi ? t.cropSourceAi(aiConfidence) : t.cropSourceManual;
+}
+
+function showCropSelectionPrompt(shouldFocus = false) {
+  lastAdvisoryPayload = null;
+  if (advisoryResults) {
+    advisoryResults.hidden = true;
+  }
+  if (advisorySelectionPrompt) {
+    advisorySelectionPrompt.hidden = false;
+  }
+  if (summaryAdvisoryMeta) {
+    summaryAdvisoryMeta.textContent = translations[currentLang].sumDataMeta;
+  }
+  if (shouldFocus && advisoryCropSelect) {
+    advisoryCropSelect.focus();
+  }
+}
+
+function handleAdvisorySectionJump() {
+  if (!advisoryCropSelect) {
+    return;
+  }
+  if (!advisoryCropSelect.value) {
+    advisoryError.hidden = true;
+    showCropSelectionPrompt(true);
+  } else if (advisoryResults?.hidden) {
+    fetchAdvisory(false);
   }
 }
 
 function renderAdvisoryResult(data) {
   lastAdvisoryPayload = data;
   advisoryError.hidden = true;
+  if (advisorySelectionPrompt) {
+    advisorySelectionPrompt.hidden = true;
+  }
   advisoryResults.hidden = false;
+  renderSourceBadge(data.crop_source, data.ai_confidence);
 
   const overview = data.crop_overview || {};
   const irrigation = data.irrigation_guidance || {};
@@ -582,16 +693,74 @@ function renderAdvisoryResult(data) {
   advFertSoil.textContent = fertilizer.soil_adjustment || "--";
   advFertCaution.textContent = fertilizer.precaution || "--";
 
+  renderPestDiseaseItems(data.pest_disease_guidance);
+
   if (summaryAdvisoryMeta && overview.display_name) {
     summaryAdvisoryMeta.textContent = translations[currentLang].sumDataActiveMeta(overview.display_name);
   }
 }
 
+function renderPestDiseaseItems(guidance) {
+  if (!pestDiseaseList) {
+    return;
+  }
+  const t = translations[currentLang];
+  if (advPestNote) {
+    advPestNote.textContent = t.advPestDisclaimer;
+  }
+  pestDiseaseList.innerHTML = "";
+  const items = Array.isArray(guidance?.items) ? guidance.items : [];
+  for (const item of items) {
+    const card = document.createElement("div");
+    card.className = "pest-item";
+
+    const header = document.createElement("div");
+    header.className = "pest-item-header";
+
+    const title = document.createElement("strong");
+    title.textContent = item.name || "--";
+
+    const badge = document.createElement("span");
+    badge.className = "pest-type-badge";
+    badge.textContent = item.category || "Advisory";
+
+    header.append(title, badge);
+
+    const symptomsP = document.createElement("p");
+    symptomsP.className = "pest-detail";
+    const symStrong = document.createElement("strong");
+    symStrong.textContent = `${t.advSymptomsLbl} `;
+    symptomsP.append(symStrong, document.createTextNode(item.symptoms || "--"));
+
+    const prevP = document.createElement("p");
+    prevP.className = "pest-detail";
+    const prevStrong = document.createElement("strong");
+    prevStrong.textContent = `${t.advPreventionLbl} `;
+    prevP.append(prevStrong, document.createTextNode(item.preventive_measures || "--"));
+
+    card.append(header, symptomsP, prevP);
+    pestDiseaseList.appendChild(card);
+  }
+}
+
 async function fetchAdvisory(shouldLog = true) {
   const t = translations[currentLang];
+  if (!advisoryCropSelect.value) {
+    advisoryError.textContent = t.cropRequiredError;
+    advisoryError.hidden = false;
+    showCropSelectionPrompt(true);
+    return;
+  }
+
   advisoryError.hidden = true;
   advisorySubmitBtn.disabled = true;
   advisorySubmitBtn.textContent = t.advisoryLoadingBtn;
+
+  const activeSource = (
+    selectedCropSource === "ai_identified" && advisoryCropSelect.value === aiIdentifiedCrop
+  )
+    ? "ai_identified"
+    : "manual";
 
   try {
     const response = await fetch("/api/advisory", {
@@ -599,6 +768,8 @@ async function fetchAdvisory(shouldLog = true) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         crop: advisoryCropSelect.value,
+        crop_source: activeSource,
+        ai_confidence: activeSource === "ai_identified" ? aiIdentifiedConfidence : null,
         growth_stage: advisoryStageSelect.value,
         soil_type: advisorySoilSelect.value,
         moisture_condition: advisoryMoistureSelect.value
@@ -611,7 +782,10 @@ async function fetchAdvisory(shouldLog = true) {
     renderAdvisoryResult(data);
     if (shouldLog) {
       const cropLabel = data.crop_overview?.display_name || advisoryCropSelect.value;
-      addActivity((lang) => translations[lang].logAdvisoryLoaded(cropLabel));
+      const srcText = activeSource === "ai_identified"
+        ? translations[currentLang].cropSourceAi(data.ai_confidence)
+        : translations[currentLang].cropSourceManual;
+      addActivity((lang) => translations[lang].logAdvisoryLoaded(cropLabel, srcText));
     }
   } catch (err) {
     advisoryError.textContent = err.message || translations[currentLang].advisoryFetchError;
@@ -627,7 +801,7 @@ async function initAdvisorySection() {
     const response = await fetch("/api/advisory/options");
     if (response.ok) {
       const options = await response.json();
-      populateSelectOptions(advisoryCropSelect, options.crops);
+      populateSelectOptions(advisoryCropSelect, options.crops, translations[currentLang].selectCropPlaceholder);
       populateSelectOptions(advisoryStageSelect, options.growth_stages);
       populateSelectOptions(advisorySoilSelect, options.soil_types);
       populateSelectOptions(advisoryMoistureSelect, options.moisture_conditions);
@@ -638,11 +812,64 @@ async function initAdvisorySection() {
 
   const params = new URLSearchParams(window.location.search);
   const requestedCrop = (params.get("crop") || "").trim().toLowerCase();
-  if (requestedCrop && [...advisoryCropSelect.options].some((opt) => opt.value === requestedCrop)) {
-    advisoryCropSelect.value = requestedCrop;
+  const requestedSource = (params.get("source") || "").trim().toLowerCase();
+  const requestedConfidence = params.get("confidence");
+
+  let allowAiCrop = false;
+  if (requestedCrop && requestedSource === "ai_identified") {
+    try {
+      const statusResp = await fetch("/api/crop-identification/status");
+      if (statusResp.ok) {
+        const statusData = await statusResp.json();
+        allowAiCrop = Boolean(statusData.model_available);
+      }
+    } catch {
+      allowAiCrop = false;
+    }
   }
 
-  await fetchAdvisory(Boolean(requestedCrop));
+  if (requestedCrop && requestedSource === "ai_identified" && !allowAiCrop) {
+    advisoryCropSelect.value = "";
+    selectedCropSource = "manual";
+    aiIdentifiedCrop = "";
+    aiIdentifiedConfidence = null;
+    showCropSelectionPrompt(false);
+    return;
+  }
+
+  if (requestedCrop && [...advisoryCropSelect.options].some((opt) => opt.value === requestedCrop)) {
+    advisoryCropSelect.value = requestedCrop;
+    if (requestedSource === "ai_identified" && allowAiCrop) {
+      selectedCropSource = "ai_identified";
+      aiIdentifiedCrop = requestedCrop;
+      const parsedConf = Number(requestedConfidence);
+      aiIdentifiedConfidence = Number.isFinite(parsedConf) ? Number(parsedConf.toFixed(2)) : null;
+    } else {
+      selectedCropSource = "manual";
+      aiIdentifiedCrop = "";
+      aiIdentifiedConfidence = null;
+    }
+    await fetchAdvisory(true);
+    return;
+  }
+
+  advisoryCropSelect.value = "";
+  selectedCropSource = "manual";
+  showCropSelectionPrompt(false);
+}
+
+if (advisoryCropSelect) {
+  advisoryCropSelect.addEventListener("change", () => {
+    selectedCropSource = "manual";
+    aiIdentifiedCrop = "";
+    aiIdentifiedConfidence = null;
+    if (!advisoryCropSelect.value) {
+      advisoryError.hidden = true;
+      showCropSelectionPrompt(false);
+      return;
+    }
+    fetchAdvisory(true);
+  });
 }
 
 if (advisoryForm) {

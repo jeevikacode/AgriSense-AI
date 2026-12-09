@@ -136,7 +136,7 @@ def identify_crop():
 
     user_id = (request.form.get("user_id") or "").strip() or None
     db_saved = False
-    if result.get("model_available"):
+    if result.get("model_available") and result.get("status") == "predicted":
         db_saved = save_crop_record(file_meta=file_meta, prediction=result, user_id=user_id)
 
     payload = {

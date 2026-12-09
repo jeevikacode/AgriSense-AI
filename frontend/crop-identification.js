@@ -43,16 +43,24 @@ const translations = {
     resultBadgeReady: "Image Ready",
     resultBadgeUnavailable: "Model Not Available",
     resultBadgePredicted: "Identified",
+    resultBadgeUnknown: "Unknown / Unsupported",
     resultBadgeError: "Validation Error",
+    unknownCropValue: "Unknown / Unsupported Image",
+    unknownCropInfo: "This image could not be reliably matched to a supported vegetable class.",
     predictedCropLabel: "Predicted Crop",
     confidenceLabel: "Confidence Score",
     cropInfoLabel: "Crop Information",
+    soilPreferenceLabel: "Preferred Soil Profile",
     growthDurationLabel: "Approximate Growth Duration",
     cultivationSeasonLabel: "Cultivation Season",
     harvestingPeriodLabel: "Harvesting Period",
     detailAwaitingModel: "Available once a trained model identifies a crop.",
     detailPending: "--",
     openCropAdvisoryBtn: "Open Rule-Based Cultivation & Irrigation Advisory",
+    manualFallbackTitle: "Manual Crop Selection Fallback",
+    manualFallbackDesc: "Choose a crop manually below to view verified soil, season, irrigation, fertilizer, and pest/disease reference advisory.",
+    selectCropPlaceholder: "-- Select a crop --",
+    openManualAdvisoryBtn: "Open Manual Advisory",
     errInvalidType: "Unsupported file format. Please select a JPG, JPEG, or PNG image.",
     errEmptyFile: "The selected file is empty. Please choose a valid image.",
     errTooLarge: "File size exceeds the 5 MB limit. Please upload a smaller image.",
@@ -103,16 +111,24 @@ const translations = {
     resultBadgeReady: "படம் தயார்",
     resultBadgeUnavailable: "மாதிரி இல்லை",
     resultBadgePredicted: "அடையாளம் காணப்பட்டது",
+    resultBadgeUnknown: "அறியப்படாத / ஆதரவற்ற படம்",
     resultBadgeError: "சரிபார்ப்பு பிழை",
+    unknownCropValue: "அறியப்படாத / ஆதரவற்ற படம்",
+    unknownCropInfo: "ஆதரிக்கப்படும் காய்கறி வகைகளுடன் இந்தப் படத்தை நம்பகமாகப் பொருத்த முடியவில்லை.",
     predictedCropLabel: "கணிக்கப்பட்ட பயிர்",
     confidenceLabel: "நம்பகத்தன்மை அளவு",
     cropInfoLabel: "பயிர் விவரம்",
+    soilPreferenceLabel: "பரிந்துரைக்கப்பட்ட மண் தன்மை",
     growthDurationLabel: "தோராய வளர்ச்சி காலம்",
     cultivationSeasonLabel: "சாகுபடி பருவம்",
     harvestingPeriodLabel: "அறுவடை காலம்",
     detailAwaitingModel: "பயிற்சி பெற்ற மாதிரி பயிரை அடையாளம் கண்டவுடன் இங்கே காண்பிக்கப்படும்.",
     detailPending: "--",
     openCropAdvisoryBtn: "பயிருக்கான விதி-அடிப்படை சாகுபடி & நீர்ப்பாசன ஆலோசனையைத் திற",
+    manualFallbackTitle: "கையால் பயிர் தேர்வு (மாற்று வழி)",
+    manualFallbackDesc: "படம் தெளிவாக இல்லையெனில் கீழே உள்ள பட்டியலில் இருந்து பயிரைத் தேர்ந்தெடுத்து சாகுபடி & ஆலோசனையைப் பார்க்கவும்.",
+    selectCropPlaceholder: "-- பயிரைத் தேர்ந்தெடுக்கவும் --",
+    openManualAdvisoryBtn: "தேர்ந்தெடுத்த பயிர் ஆலோசனையைத் திற",
     errInvalidType: "ஆதரிக்கப்படாத கோப்பு வகை. JPG, JPEG அல்லது PNG படத்தைத் தேர்ந்தெடுக்கவும்.",
     errEmptyFile: "தேர்ந்தெடுக்கப்பட்ட கோப்பு காலியாக உள்ளது. சரியான படத்தைத் தேர்ந்தெடுக்கவும்.",
     errTooLarge: "கோப்பு அளவு 5 MB வரம்பை விட அதிகமாக உள்ளது.",
@@ -130,6 +146,7 @@ let selectedFile = null;
 let previewObjectUrl = null;
 let modelStatusState = "checking"; // checking | ready | unavailable | error
 let modelFileLabel = "";
+let modelUnavailableReason = "";
 let lastResultState = null; // null | "unavailable" | "predicted" | "error"
 let lastResponsePayload = null;
 let lastErrorMessage = "";
@@ -161,11 +178,15 @@ const predictedCropValue = document.querySelector("#predictedCropValue");
 const confidenceValue = document.querySelector("#confidenceValue");
 const confidenceFill = document.querySelector("#confidenceFill");
 const cropInfoValue = document.querySelector("#cropInfoValue");
+const soilPreferenceValue = document.querySelector("#soilPreferenceValue");
 const growthDurationValue = document.querySelector("#growthDurationValue");
 const cultivationSeasonValue = document.querySelector("#cultivationSeasonValue");
 const harvestingPeriodValue = document.querySelector("#harvestingPeriodValue");
 const advisoryCtaWrap = document.querySelector("#advisoryCtaWrap");
 const openAdvisoryLink = document.querySelector("#openAdvisoryLink");
+const manualFallbackWrap = document.querySelector("#manualFallbackWrap");
+const manualFallbackCrop = document.querySelector("#manualFallbackCrop");
+const openManualAdvisoryBtn = document.querySelector("#openManualAdvisoryBtn");
 
 function formatBytes(bytes) {
   if (bytes < 1024) {
@@ -212,10 +233,12 @@ function resetResultPanel() {
   confidenceFill.style.width = "0%";
 
   cropInfoValue.textContent = t.detailAwaitingModel;
+  soilPreferenceValue.textContent = t.detailPending;
   growthDurationValue.textContent = t.detailPending;
   cultivationSeasonValue.textContent = t.detailPending;
   harvestingPeriodValue.textContent = t.detailPending;
   advisoryCtaWrap.hidden = true;
+  manualFallbackWrap.hidden = true;
 }
 
 function renderModelBanner() {
@@ -234,7 +257,9 @@ function renderModelBanner() {
   if (modelStatusState === "unavailable") {
     modelStatusBanner.classList.add("is-unavailable");
     modelStatusTitle.textContent = t.modelUnavailableTitle;
-    modelStatusDetail.textContent = t.modelUnavailableDetail;
+    modelStatusDetail.textContent = modelUnavailableReason
+      ? `${t.modelUnavailableDetail} (${modelUnavailableReason})`
+      : t.modelUnavailableDetail;
     return;
   }
 
@@ -277,9 +302,35 @@ function renderResults() {
     confidenceFill.style.width = "0%";
 
     cropInfoValue.textContent = t.detailAwaitingModel;
+    soilPreferenceValue.textContent = t.detailPending;
     growthDurationValue.textContent = t.detailPending;
     cultivationSeasonValue.textContent = t.detailPending;
     harvestingPeriodValue.textContent = t.detailPending;
+    advisoryCtaWrap.hidden = true;
+    manualFallbackWrap.hidden = false;
+    return;
+  }
+
+  if (lastResultState === "unknown" && lastResponsePayload) {
+    const confidence = Number(lastResponsePayload.confidence ?? 0);
+    resultStateBadge.className = "status-badge is-warning";
+    resultStateBadge.textContent = t.resultBadgeUnknown;
+
+    resultAlert.hidden = false;
+    resultAlert.className = "result-alert is-warning";
+    resultAlert.textContent = lastResponsePayload.message || t.unknownCropInfo;
+
+    predictedCropValue.textContent = lastResponsePayload.predicted_crop || t.unknownCropValue;
+    confidenceValue.textContent = `${confidence.toFixed(2)}%`;
+    confidenceFill.style.width = `${Math.max(0, Math.min(100, confidence))}%`;
+
+    cropInfoValue.textContent = t.unknownCropInfo;
+    soilPreferenceValue.textContent = t.detailPending;
+    growthDurationValue.textContent = t.detailPending;
+    cultivationSeasonValue.textContent = t.detailPending;
+    harvestingPeriodValue.textContent = t.detailPending;
+    advisoryCtaWrap.hidden = true;
+    manualFallbackWrap.hidden = false;
     return;
   }
 
@@ -296,14 +347,16 @@ function renderResults() {
     confidenceFill.style.width = `${Math.max(0, Math.min(100, confidence))}%`;
 
     cropInfoValue.textContent = info.crop_information || t.detailPending;
+    soilPreferenceValue.textContent = info.soil_preference || t.detailPending;
     growthDurationValue.textContent = info.growth_duration || t.detailPending;
     cultivationSeasonValue.textContent = info.cultivation_season || t.detailPending;
     harvestingPeriodValue.textContent = info.harvesting_period || t.detailPending;
     const rawCrop = (lastResponsePayload.raw_label || "").trim().toLowerCase();
     openAdvisoryLink.href = rawCrop
-      ? `/?crop=${encodeURIComponent(rawCrop)}#advisory-section`
+      ? `/?crop=${encodeURIComponent(rawCrop)}&source=ai_identified&confidence=${encodeURIComponent(confidence.toFixed(2))}#advisory-section`
       : "/#advisory-section";
-    advisoryCtaWrap.hidden = false;
+    advisoryCtaWrap.hidden = !rawCrop;
+    manualFallbackWrap.hidden = true;
     return;
   }
 
@@ -314,6 +367,8 @@ function renderResults() {
     resultAlert.hidden = false;
     resultAlert.className = "result-alert is-error";
     resultAlert.textContent = lastErrorMessage || t.errNetwork;
+    advisoryCtaWrap.hidden = true;
+    manualFallbackWrap.hidden = false;
   }
 }
 
@@ -417,8 +472,11 @@ async function fetchModelStatus() {
     if (data.model_available) {
       modelStatusState = "ready";
       modelFileLabel = data.model_file || "";
+      modelUnavailableReason = "";
     } else {
       modelStatusState = "unavailable";
+      modelFileLabel = "";
+      modelUnavailableReason = data.reason || "";
     }
   } catch {
     modelStatusState = "error";
@@ -474,7 +532,10 @@ cropUploadForm.addEventListener("submit", async (event) => {
 
     const data = await response.json();
 
-    if (response.ok && data.model_available) {
+    if (response.ok && data.model_available && data.status === "unknown") {
+      lastResultState = "unknown";
+      lastResponsePayload = data;
+    } else if (response.ok && data.model_available) {
       lastResultState = "predicted";
       lastResponsePayload = data;
     } else if (response.status === 503 || data.model_available === false) {
@@ -513,5 +574,45 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+async function loadManualFallbackCrops() {
+  if (!manualFallbackCrop) {
+    return;
+  }
+  try {
+    const response = await fetch("/api/advisory/options");
+    if (!response.ok) {
+      return;
+    }
+    const data = await response.json();
+    const crops = Array.isArray(data.crops) ? data.crops : [];
+    const placeholder = manualFallbackCrop.querySelector('option[value=""]');
+    manualFallbackCrop.innerHTML = "";
+    if (placeholder) {
+      manualFallbackCrop.appendChild(placeholder);
+    }
+    for (const crop of crops) {
+      const opt = document.createElement("option");
+      opt.value = crop.id;
+      opt.textContent = crop.label;
+      manualFallbackCrop.appendChild(opt);
+    }
+  } catch {
+    // Keep placeholder if options fail
+  }
+}
+
+if (manualFallbackCrop && openManualAdvisoryBtn) {
+  manualFallbackCrop.addEventListener("change", () => {
+    openManualAdvisoryBtn.disabled = !manualFallbackCrop.value;
+  });
+  openManualAdvisoryBtn.addEventListener("click", () => {
+    if (!manualFallbackCrop.value) {
+      return;
+    }
+    window.location.href = `/?crop=${encodeURIComponent(manualFallbackCrop.value)}&source=manual#advisory-section`;
+  });
+}
+
 applyLanguage("en");
 fetchModelStatus();
+loadManualFallbackCrops();

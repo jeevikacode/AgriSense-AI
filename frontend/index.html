@@ -419,6 +419,7 @@
               <div class="form-field">
                 <label for="advisoryCrop" data-i18n="labelCrop">Select Crop</label>
                 <select id="advisoryCrop" name="crop" required>
+                  <option value="" selected data-i18n="selectCropPlaceholder">-- Select a crop --</option>
                   <option value="maize">Maize (Corn)</option>
                   <option value="tomato">Tomato</option>
                   <option value="potato">Potato</option>
@@ -462,11 +463,16 @@
               </div>
             </form>
 
+            <p id="advisorySelectionPrompt" class="advisory-selection-prompt" data-i18n="selectCropPrompt" role="status">
+              No crop selected yet. Choose a crop above or identify a leaf image via Crop Identification to view Smart Irrigation &amp; Fertilizer guidance.
+            </p>
+
             <p id="advisoryError" class="validation-error" role="alert" hidden></p>
 
             <div id="advisoryResults" class="advisory-results" hidden>
               <div class="advisory-meta-bar">
                 <span class="rule-badge" data-i18n="ruleBasedResultTag">Rule-Based Output • Not AI Prediction</span>
+                <span id="advCropSourceBadge" class="source-badge is-manual">Crop Source: Manually Selected</span>
                 <div id="appliedRulesList" class="applied-rules-list"></div>
               </div>
 
@@ -517,6 +523,14 @@
                     <li><strong data-i18n="advFertSoilLbl">Soil Nutrient Rule:</strong> <span id="advFertSoil"></span></li>
                     <li><strong data-i18n="advFertCautionLbl">Soil-Test Precaution:</strong> <span id="advFertCaution"></span></li>
                   </ul>
+                </article>
+
+                <article class="advisory-subpanel advisory-subpanel-full">
+                  <h3 data-i18n="advPestHeading">Common Pests &amp; Diseases (Reference Advisory • Not Image Detection)</h3>
+                  <p id="advPestNote" class="pest-disclaimer-note" data-i18n="advPestDisclaimer">
+                    Crop-specific reference guide showing common symptoms and preventive measures. This is not image-based disease detection.
+                  </p>
+                  <div id="pestDiseaseList" class="pest-disease-grid"></div>
                 </article>
               </div>
             </div>

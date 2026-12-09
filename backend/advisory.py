@@ -180,6 +180,306 @@ CROP_ADVISORY_RULES: dict[str, dict[str, Any]] = {
             "balanced nitrogen in vegetative growth and potassium/calcium support during flowering and picking cycles."
         ),
     },
+    "capsicum": {
+        "soil_preference": "Fertile, well-drained loamy soil rich in organic matter (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Raise healthy seedlings in nursery pro-trays for 30–35 days before field transplanting.",
+            "Prepare raised beds enriched with compost and mulch to stabilize root-zone temperature and moisture.",
+            "Transplant in cool evening hours and water lightly immediately.",
+            "Provide light staking for branching stems and maintain airflow to prevent anthracnose or mite stress.",
+            "Harvest glossy, firm fruits regularly with clean shears to promote sustained flowering.",
+        ],
+        "crop_irrigation": {
+            "germination": "Water lightly right after transplanting and maintain even topsoil moisture for establishment.",
+            "vegetative": "Irrigate every 5–7 days (or regular drip cycles) avoiding root waterlogging.",
+            "flowering": "Maintain consistent moisture during bud set and fruit enlargement to prevent blossom-end rot.",
+            "maturity": "Provide moderate steady moisture between pickings without oversaturating soil.",
+        },
+        "general_fertilizer": (
+            "General guideline: incorporate compost/FYM and basal NPK before transplanting, followed by "
+            "vegetative nitrogen splits and potassium/calcium support during fruit development."
+        ),
+    },
+    "brinjal": {
+        "soil_preference": "Deep fertile sandy loam to clay loam with good drainage (pH ~5.5–6.8).",
+        "cultivation_steps": [
+            "Raise seedlings in disease-free nursery beds/trays for 28–35 days before transplanting.",
+            "Plough field thoroughly, incorporate decomposed FYM, and form ridges or raised beds.",
+            "Transplant healthy seedlings at ~60 × 60 cm spacing and irrigate gently.",
+            "Keep rows weed-free and scout shoots/fruits early for shoot-and-fruit borer damage.",
+            "Harvest tender glossy fruits at regular 4–5 day intervals before seeds harden.",
+        ],
+        "crop_irrigation": {
+            "germination": "Irrigate immediately after transplanting and lightly every 3–4 days for establishment.",
+            "vegetative": "Irrigate every 6–8 days depending on soil type and temperature.",
+            "flowering": "Maintain steady moisture during flowering and fruit set to avoid flower drop and bitter fruits.",
+            "maturity": "Continue regular moderate irrigation through active picking cycles without standing water.",
+        },
+        "general_fertilizer": (
+            "General guideline: apply well-rotted FYM plus basal NPK prior to transplanting, then top-dress "
+            "nitrogen and potassium in splits after 30 days and at first flowering."
+        ),
+    },
+    "chilli": {
+        "soil_preference": "Well-drained loamy soil rich in organic matter (pH ~6.0–7.0); avoid waterlogged clays.",
+        "cultivation_steps": [
+            "Grow sturdy seedlings in protected nursery beds/trays for 35–40 days before transplanting.",
+            "Prepare ridges or raised beds with FYM/compost and ensure clear drainage channels.",
+            "Transplant seedlings during late afternoon and water immediately.",
+            "Monitor young shoots carefully for thrips, mites, and leaf curl vectors during dry weather.",
+            "Pick tender green chillies frequently or allow full red ripening depending on market target.",
+        ],
+        "crop_irrigation": {
+            "germination": "Give light post-transplant watering and keep roots uniformly moist during week 1.",
+            "vegetative": "Irrigate lightly every 6–8 days once roots establish; avoid saturation.",
+            "flowering": "Avoid sharp moisture stress at flowering and pod set to prevent blossom drop.",
+            "maturity": "Taper irrigation slightly when ripening chillies for dry red harvest.",
+        },
+        "general_fertilizer": (
+            "General guideline: apply organic compost plus basal P and K with half N at transplanting, "
+            "and top-dress remaining nitrogen and potassium in two splits after weeding and flowering."
+        ),
+    },
+    "okra": {
+        "soil_preference": "Fertile sandy loam to clay loam with good drainage (pH ~6.0–6.8).",
+        "cultivation_steps": [
+            "Prepare deep tilth and form ridges/furrows (~45–60 cm spacing) with compost incorporated.",
+            "Soak seeds overnight before sowing 2–3 cm deep when soil is warm.",
+            "Thin weak seedlings after emergence and keep field weed-free during the first 35 days.",
+            "Monitor leaves early for yellow vein mosaic virus vectors (whiteflies).",
+            "Harvest tender pods cleanly every 2–3 days before pods become fibrous.",
+        ],
+        "crop_irrigation": {
+            "germination": "Give pre-sowing or light post-sowing irrigation to ensure uniform emergence.",
+            "vegetative": "Irrigate every 5–7 days during hot dry periods and 8–10 days in mild weather.",
+            "flowering": "Maintain steady moisture during flowering and rapid pod elongation.",
+            "maturity": "Avoid drying out between frequent pickings to keep pods tender.",
+        },
+        "general_fertilizer": (
+            "General guideline: incorporate FYM and basal P, K, and half nitrogen before sowing, "
+            "and apply remaining nitrogen as top-dressing around 25–30 days after sowing."
+        ),
+    },
+    "cabbage": {
+        "soil_preference": "Moisture-retentive sandy loam to clay loam rich in organic matter (pH ~6.0–6.8).",
+        "cultivation_steps": [
+            "Raise seedlings in nursery trays/beds for 25–30 days before transplanting in cool weather.",
+            "Transplant seedlings at ~45 × 45 cm spacing into beds enriched with compost.",
+            "Perform shallow weeding and light earthing-up around bases at 25–30 days.",
+            "Scout inner leaves weekly for aphids and diamondback moth larvae.",
+            "Harvest firm, well-filled heads promptly with clean outer wrapper leaves intact.",
+        ],
+        "crop_irrigation": {
+            "germination": "Irrigate immediately after transplanting and every 3–4 days until roots anchor.",
+            "vegetative": "Maintain uniform soil moisture every 6–8 days during outer leaf frame expansion.",
+            "flowering": "Keep steady moisture during head initiation and tight head filling (no drought swings).",
+            "maturity": "Avoid sudden heavy irrigation on mature heads to prevent head splitting.",
+        },
+        "general_fertilizer": (
+            "General guideline: apply compost/FYM and basal NPK before transplanting, followed by "
+            "split nitrogen top-dressings at 20 and 40 days plus boron if deficiency appears."
+        ),
+    },
+    "cauliflower": {
+        "soil_preference": "Deep fertile loamy soil with good drainage and organic matter (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Grow healthy seedlings in raised nursery beds for 25–30 days matched to seasonal cultivar.",
+            "Transplant onto well-prepared ridges/beds with basal compost and boron/molybdenum awareness.",
+            "Keep rows weed-free and earth up soil gently around stems at 30 days.",
+            "Blanch curds by tying outer leaves gently when curds start forming to keep them creamy white.",
+            "Harvest compact curds before florets separate or ricey texture develops.",
+        ],
+        "crop_irrigation": {
+            "germination": "Water right after transplanting and maintain even topsoil moisture during week 1.",
+            "vegetative": "Irrigate every 6–8 days to build strong leafy frame prior to curd initiation.",
+            "flowering": "Provide uniform moisture during curd development (moisture stress causes buttoning/small curds).",
+            "maturity": "Reduce heavy watering just before harvest while keeping soil lightly moist.",
+        },
+        "general_fertilizer": (
+            "General guideline: incorporate FYM and basal NPK at transplanting, split nitrogen across "
+            "vegetative growth, and ensure micronutrient balance (boron/molybdenum) where soils are deficient."
+        ),
+    },
+    "cucumber": {
+        "soil_preference": "Well-drained sandy loam to loamy soil rich in humus (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Prepare raised beds or pits spaced ~1.5 × 0.5 m with generous compost.",
+            "Sow 2–3 seeds per hill at ~2 cm depth and thin to healthy vines after emergence.",
+            "Provide vertical trellis/netting where possible to improve fruit straightness and cleanliness.",
+            "Scout undersides of leaves for downy/powdery mildew and fruit flies during fruiting.",
+            "Harvest young, crisp green cucumbers every 2–3 days before seeds harden.",
+        ],
+        "crop_irrigation": {
+            "germination": "Maintain light moisture in hills/beds until cotyledons unfold cleanly.",
+            "vegetative": "Irrigate every 4–6 days during rapid vine elongation and tendril spread.",
+            "flowering": "Critical stage: maintain steady moisture during flowering and fruit swelling to prevent bitterness.",
+            "maturity": "Keep regular light irrigation between continuous pickings without wetting foliage overnight.",
+        },
+        "general_fertilizer": (
+            "General guideline: mix well-decomposed compost plus basal NPK in planting pits/beds, "
+            "then top-dress nitrogen at vine vining and potassium during active fruiting."
+        ),
+    },
+    "pumpkin": {
+        "soil_preference": "Deep fertile sandy loam with good organic matter and drainage (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Prepare mounds or pits spaced ~2.5–3 m apart with abundant compost/FYM.",
+            "Sow treated seeds 2–3 cm deep and mulch soil surface to conserve moisture and keep fruits clean.",
+            "Guide trailing vines evenly across the bed and support female flower pollination.",
+            "Keep fruits resting on dry straw mulch away from damp soil.",
+            "Harvest mature pumpkins once skin resists thumbnail pressure and stem turns corky.",
+        ],
+        "crop_irrigation": {
+            "germination": "Water hills lightly after sowing to support fast germination without crusting.",
+            "vegetative": "Irrigate every 6–8 days during early vine expansion.",
+            "flowering": "Maintain consistent root-zone moisture at flowering and fruit set/sizing.",
+            "maturity": "Reduce irrigation 10–14 days before harvest to improve fruit rind curing and storage life.",
+        },
+        "general_fertilizer": (
+            "General guideline: supply generous basal FYM/compost and phosphorus at planting, "
+            "with split nitrogen at vine running and potassium during fruit enlargement."
+        ),
+    },
+    "bottle_gourd": {
+        "soil_preference": "Well-drained sandy loam rich in organic matter (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Prepare pits or raised beds with FYM/compost and erect overhead pandal/trellis support.",
+            "Sow treated seeds at ~2–3 cm depth and train main stems vertically onto the trellis.",
+            "Pinch excessive side shoots early to encourage balanced female-flowering lateral vines.",
+            "Monitor hanging tender fruits for fruit-fly stings and mildew during humid weeks.",
+            "Harvest young, tender, light-green gourds before skin hardens.",
+        ],
+        "crop_irrigation": {
+            "germination": "Keep planting pits moist (not soggy) until seedlings emerge strongly.",
+            "vegetative": "Irrigate every 5–7 days in summer and every 8–10 days in milder seasons.",
+            "flowering": "Maintain steady root moisture throughout flowering and rapid fruit growth.",
+            "maturity": "Continue regular moderate watering across multiple pickings without rootlogging.",
+        },
+        "general_fertilizer": (
+            "General guideline: apply compost and basal NPK in planting basins, followed by light nitrogen "
+            "during early vine climbing and potassium-balanced nutrition through fruiting."
+        ),
+    },
+    "bitter_gourd": {
+        "soil_preference": "Fertile, well-drained sandy loam to loam (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Soak seeds 12–24 hours to soften seed coats before sowing into compost-enriched basins.",
+            "Install sturdy trellis/bower netting so vines climb cleanly off damp soil.",
+            "Weed around basins carefully and train main shoots evenly along support wires.",
+            "Monitor foliage and young fruits for melon fruit fly and mosaic symptoms.",
+            "Pick tender green fruits before yellowing or seed hardening.",
+        ],
+        "crop_irrigation": {
+            "germination": "Maintain uniform topsoil moisture for 7–10 days until germination completes.",
+            "vegetative": "Irrigate every 4–6 days during warm dry weather as vines climb the trellis.",
+            "flowering": "Maintain consistent moisture during flowering and fruit development.",
+            "maturity": "Supply steady light moisture between frequent 3-day harvests.",
+        },
+        "general_fertilizer": (
+            "General guideline: enrich pits with decomposed FYM and basal NPK, top-dressing nitrogen "
+            "at vining and potassium + micronutrients during sustained fruiting."
+        ),
+    },
+    "carrot": {
+        "soil_preference": "Deep, loose, stone-free sandy loam or silt loam (pH ~6.0–6.8); avoid clods/fresh manure.",
+        "cultivation_steps": [
+            "Deep-plough soil (25–30 cm) to fine tilth and form raised beds free of stones and clods (prevents forking).",
+            "Sow fine seeds shallowly (~1 cm) in rows and thin crowded seedlings at 15–20 days.",
+            "Keep beds weed-free early and perform light soil covering over exposed shoulders to prevent greening.",
+            "Check foliage regularly for Alternaria leaf blight in humid weather.",
+            "Loosen bed edges before pulling uniform roots cleanly.",
+        ],
+        "crop_irrigation": {
+            "germination": "Keep top 2–3 cm gently moist with frequent light sprinkles until fine seeds emerge.",
+            "vegetative": "Irrigate steadily every 6–8 days as feathery foliage establishes.",
+            "flowering": "Maintain consistent moisture during taproot thickening (uneven swings cause root cracking).",
+            "maturity": "Taper irrigation slightly just prior to harvest to ease clean lifting.",
+        },
+        "general_fertilizer": (
+            "General guideline: use well-rotted compost applied prior to bedding (never fresh manure, which causes "
+            "forked roots), plus basal P & K and moderate nitrogen split early."
+        ),
+    },
+    "radish": {
+        "soil_preference": "Loose, friable, well-drained sandy loam (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Prepare fine, deep ridge or raised-bed tilth free of stones.",
+            "Sow seeds ~1.5 cm deep in rows and thin seedlings cleanly within 10–12 days.",
+            "Keep rows weed-free and earth up soil slightly around expanding root crowns.",
+            "Watch young leaves early for flea beetles or aphids.",
+            "Harvest roots promptly at 30–50 days before pithiness or woodiness sets in.",
+        ],
+        "crop_irrigation": {
+            "germination": "Keep seedbed evenly moist for quick 4–6 day emergence.",
+            "vegetative": "Irrigate lightly every 4–6 days depending on warmth.",
+            "flowering": "Maintain steady moisture during rapid root swelling to prevent sharp pungency or cracking.",
+            "maturity": "Give light moisture right before lifting so roots pull cleanly.",
+        },
+        "general_fertilizer": (
+            "General guideline: incorporate well-rotted compost and balanced basal NPK before sowing; "
+            "one light nitrogen top-dressing after thinning (~15 days) supports rapid root sizing."
+        ),
+    },
+    "beetroot": {
+        "soil_preference": "Deep, friable sandy loam to loam rich in organic matter (pH ~6.0–7.5).",
+        "cultivation_steps": [
+            "Prepare raised beds to fine tilth with well-decomposed compost.",
+            "Sow multigerm seedballs ~2 cm deep and thin clumps to 1 strong seedling per spot at ~10 cm spacing.",
+            "Keep beds cleanly weeded and loosen surface crust lightly without nicking roots.",
+            "Monitor leaves for Cercospora leaf spot during damp periods.",
+            "Harvest globe-shaped roots (~5–7 cm) before fibrous rings develop.",
+        ],
+        "crop_irrigation": {
+            "germination": "Keep topsoil consistently moist for uniform seedball emergence.",
+            "vegetative": "Irrigate every 6–7 days while leafy tops establish.",
+            "flowering": "Maintain uniform moisture during root bulking to keep texture tender and sweet.",
+            "maturity": "Reduce heavy irrigation near harvest so roots come out clean.",
+        },
+        "general_fertilizer": (
+            "General guideline: apply compost plus basal NPK prior to sowing, a light nitrogen side-dress "
+            "after thinning, and boron supplementation if soil tests indicate deficiency."
+        ),
+    },
+    "spinach": {
+        "soil_preference": "Fertile, moisture-retentive loamy soil rich in organic matter (pH ~6.0–7.0).",
+        "cultivation_steps": [
+            "Prepare level, weed-free raised beds with fine tilth and abundant compost.",
+            "Sow seeds in shallow lines (~15–20 cm apart) and thin crowded clusters lightly.",
+            "Control weeds gently between rows and avoid splashing mud onto tender leaves.",
+            "Inspect undersides of leaves for downy mildew or leaf-eating caterpillars.",
+            "Harvest outer mature leaves or cut ~4 cm above crown to allow multiple regrowth harvests.",
+        ],
+        "crop_irrigation": {
+            "germination": "Give light frequent sprinkles until seeds sprout uniformly.",
+            "vegetative": "Irrigate lightly every 4–6 days to promote lush, tender leaf expansion.",
+            "flowering": "Maintain steady cool moisture to delay premature bolting.",
+            "maturity": "Water lightly right after each leaf cutting to speed fresh regrowth.",
+        },
+        "general_fertilizer": (
+            "General guideline: mix generous organic compost and basal NPK at bed preparation, "
+            "then supply light nitrogen top-dressings after each harvest cut while observing safe harvest intervals."
+        ),
+    },
+    "beans": {
+        "soil_preference": "Well-drained loamy soil with neutral pH (~6.0–7.0); avoid saline or waterlogged fields.",
+        "cultivation_steps": [
+            "Prepare firm, well-drained beds or ridges with organic compost.",
+            "Sow healthy seeds (treated with Rhizobium inoculant if available) at ~3 cm depth.",
+            "Provide light stakes or trellis support for pole/yardlong bean varieties.",
+            "Keep rows weed-free for the first 30 days and scout flowers/pods for pod borers.",
+            "Pick tender pods regularly while crisp to prolong pod production.",
+        ],
+        "crop_irrigation": {
+            "germination": "Pre-irrigate or water lightly after sowing; avoid ponding around germinating seeds.",
+            "vegetative": "Irrigate moderately every 7–10 days during early foliage growth.",
+            "flowering": "Critical stage: maintain regular moisture at flowering and pod filling so pods do not drop.",
+            "maturity": "Keep light moisture for fresh-pod picking, or stop irrigation for dry seed harvest.",
+        },
+        "general_fertilizer": (
+            "General guideline: apply compost and phosphorus-rich basal nutrients with a modest starter nitrogen "
+            "dose at sowing (excess nitrogen lowers root-nodule fixation and causes leafy overgrowth)."
+        ),
+    },
     "grape": {
         "soil_preference": "Well-drained deep loamy to sandy-loam soil (pH ~6.5–7.5) with low salinity.",
         "cultivation_steps": [
@@ -302,6 +602,359 @@ CROP_ADVISORY_RULES: dict[str, dict[str, Any]] = {
     },
 }
 
+COMMON_PESTS_DISEASES: dict[str, list[dict[str, str]]] = {
+    "tomato": [
+        {
+            "name": "Early Blight (Alternaria solani)",
+            "category": "Disease",
+            "symptoms": "Dark brown concentric-ring spots on older leaves, yellowing margins, and premature leaf drop.",
+            "preventive_measures": "Use disease-free transplants, stake plants for airflow, mulch soil, avoid overhead watering, and rotate away from solanaceous crops.",
+        },
+        {
+            "name": "Fruit Borer & Whitefly (TYLCV vector)",
+            "category": "Pest",
+            "symptoms": "Bore holes in green fruits or upward leaf curling with sticky honeydew and stunted tops.",
+            "preventive_measures": "Install yellow sticky traps, maintain marigold trap rows/netting in nurseries, remove virus-infected plants early, and scout fruit clusters weekly.",
+        },
+    ],
+    "potato": [
+        {
+            "name": "Late Blight (Phytophthora infestans)",
+            "category": "Disease",
+            "symptoms": "Water-soaked dark green to brown leaf lesions with pale undersides spreading rapidly in cool, wet weather.",
+            "preventive_measures": "Plant certified blight-free seed tubers, maintain high ridges for drainage, avoid late-evening sprinkler irrigation, and destroy volunteer tubers.",
+        },
+        {
+            "name": "Potato Aphids & Tuber Moth",
+            "category": "Pest",
+            "symptoms": "Leaf curling, sticky honeydew, or tunneling in exposed surface tubers during dry spells.",
+            "preventive_measures": "Perform timely earthing-up to cover shallow tubers, remove weed hosts, and harvest cleanly without leaving cracked soil exposed.",
+        },
+    ],
+    "brinjal": [
+        {
+            "name": "Shoot and Fruit Borer (Leucinodes orbonalis)",
+            "category": "Pest",
+            "symptoms": "Wilted, drooping terminal shoots in vegetative phase and pinhole entry wounds with frass inside fruits.",
+            "preventive_measures": "Clip and destroy infested shoots/fruits immediately, use pheromone traps for monitoring, and practice non-solanaceous crop rotation.",
+        },
+        {
+            "name": "Bacterial Wilt & Phomopsis Blight",
+            "category": "Disease",
+            "symptoms": "Sudden green plant wilting without prior yellowing, or sunken circular brown spots on maturing fruits.",
+            "preventive_measures": "Select tolerant rootstocks/varieties, improve raised-bed drainage, treat seeds before sowing, and avoid waterlogging.",
+        },
+    ],
+    "capsicum": [
+        {
+            "name": "Thrips & Mites (Leaf Curl Complex)",
+            "category": "Pest",
+            "symptoms": "Upward boat-shaped or downward leaf curling, silvery scarring under leaves, and distorted flower buds.",
+            "preventive_measures": "Raise seedlings under insect-proof 40-mesh netting, use blue sticky traps, avoid excess nitrogen, and keep perimeter weeds cleared.",
+        },
+        {
+            "name": "Anthracnose & Phytophthora Blight",
+            "category": "Disease",
+            "symptoms": "Sunken watery fruit lesions with concentric rings, or stem collar darkening and plant collapse.",
+            "preventive_measures": "Ensure well-drained raised beds, stake plants off soil splash, use mulch, and remove infected fruits promptly.",
+        },
+    ],
+    "chilli": [
+        {
+            "name": "Thrips & Yellow Mites",
+            "category": "Pest",
+            "symptoms": "Puckered, crinkled young leaves with elongated petioles and flower drop under warm dry conditions.",
+            "preventive_measures": "Use healthy nursery seedlings, intercrop with maize/sorghum barriers where practical, install sticky traps, and avoid continuous monocropping.",
+        },
+        {
+            "name": "Anthracnose (Fruit Rot / Dieback)",
+            "category": "Disease",
+            "symptoms": "Sunken dark lesions on ripening pods and dry tip dieback of upper branches during humid weather.",
+            "preventive_measures": "Use clean seed, maintain recommended spacing for airflow, avoid overhead irrigation, and harvest pods before over-ripening.",
+        },
+    ],
+    "carrot": [
+        {
+            "name": "Alternaria Leaf Blight",
+            "category": "Disease",
+            "symptoms": "Irregular dark brown to black spots on older feathery leaves causing foliage scorching and weaker root sizing.",
+            "preventive_measures": "Sow clean seed, avoid dense unthinned stands, irrigate in morning so foliage dries quickly, and rotate out of umbellifers for 2–3 years.",
+        },
+        {
+            "name": "Root-Knot Nematode",
+            "category": "Pest",
+            "symptoms": "Forked, stunted, knobby taproots with small bead-like galls and patchy pale canopy growth.",
+            "preventive_measures": "Prepare deep stone-free beds, incorporate well-decomposed organic manure or neem cake, and rotate with marigolds or cereal crops.",
+        },
+    ],
+    "radish": [
+        {
+            "name": "Flea Beetles & Mustard Sawfly",
+            "category": "Pest",
+            "symptoms": "Tiny shot-hole perforations across young cotyledons and skeletonized leaves in seedling beds.",
+            "preventive_measures": "Use fine row covers during early emergence, remove cruciferous weeds, and keep beds evenly moist to speed growth.",
+        },
+        {
+            "name": "Alternaria Spot & Black Rot",
+            "category": "Disease",
+            "symptoms": "Dark zonate leaf spots or V-shaped yellow lesions starting from leaf margins with darkened veins.",
+            "preventive_measures": "Plant clean seed on well-drained ridges, avoid working in wet foliage, and rotate away from brassicas.",
+        },
+    ],
+    "beetroot": [
+        {
+            "name": "Cercospora Leaf Spot",
+            "category": "Disease",
+            "symptoms": "Circular gray-centered spots with reddish-purple margins across outer leaves causing premature defoliation.",
+            "preventive_measures": "Provide adequate plant spacing via thinning, water at the soil surface, and remove heavily spotted debris after harvest.",
+        },
+        {
+            "name": "Leaf Miner & Cutworms",
+            "category": "Pest",
+            "symptoms": "Translucent winding tunnels inside leaves or severed seedlings near the soil surface at night.",
+            "preventive_measures": "Keep beds weed-free before sowing, remove mined leaves early, and cultivate soil cleanly prior to planting.",
+        },
+    ],
+    "cabbage": [
+        {
+            "name": "Diamondback Moth & Cabbage Butterfly",
+            "category": "Pest",
+            "symptoms": "Window-pane feeding on lower leaves progressing to irregular holes inside developing wrapper leaves and heads.",
+            "preventive_measures": "Use mustard border trap rows, pheromone traps, light netting on young beds, and regular scouting under leaves.",
+        },
+        {
+            "name": "Black Rot (Xanthomonas campestris)",
+            "category": "Disease",
+            "symptoms": "Yellow V-shaped chlorotic lesions along leaf margins accompanied by black vascular veins.",
+            "preventive_measures": "Use certified/hot-water treated seed, avoid overhead splash irrigation, and rotate out of brassicas for at least 3 years.",
+        },
+    ],
+    "cauliflower": [
+        {
+            "name": "Head Borer & Diamondback Moth",
+            "category": "Pest",
+            "symptoms": "Chewed leaf windows and damaged young curds fouled by larval frass.",
+            "preventive_measures": "Inspect inner whorl leaves weekly, deploy pheromone monitoring traps, and remove crop residues immediately after cutting.",
+        },
+        {
+            "name": "Downy Mildew & Black Rot",
+            "category": "Disease",
+            "symptoms": "Angular yellow upper-leaf patches with whitish-gray growth underneath, or blackened leaf veins.",
+            "preventive_measures": "Ensure well-drained nursery beds, avoid crowded spacing, water in morning hours, and rotate away from cabbage/radish.",
+        },
+    ],
+    "okra": [
+        {
+            "name": "Yellow Vein Mosaic Virus (Whitefly-borne)",
+            "category": "Disease",
+            "symptoms": "Bright yellow network clearing along leaf veins, stunted plants, and pale small malformed pods.",
+            "preventive_measures": "Grow YVMV-tolerant varieties, install yellow sticky traps early, and rogue out symptomatic seedlings immediately.",
+        },
+        {
+            "name": "Shoot and Fruit Borer (Earias spp.)",
+            "category": "Pest",
+            "symptoms": "Withering top shoots prior to flowering and bored, twisted pods with internal feeding damage.",
+            "preventive_measures": "Hand-pick and destroy bored shoots/pods during harvest intervals and use light pheromone monitoring.",
+        },
+    ],
+    "cucumber": [
+        {
+            "name": "Downy Mildew & Powdery Mildew",
+            "category": "Disease",
+            "symptoms": "Angular yellow leaf blotches along veins or white powdery patches across upper leaf blades.",
+            "preventive_measures": "Trellis vines for dry airflow, water at base rather than overhead foliage, and avoid shaded overcrowding.",
+        },
+        {
+            "name": "Red Pumpkin Beetle & Fruit Fly",
+            "category": "Pest",
+            "symptoms": "Chewed seedling leaves at emergence or sunken oozing puncture spots on young developing fruits.",
+            "preventive_measures": "Protect young seedlings with mesh covers, deploy cue-lure fruit fly traps, and collect infested dropped fruits cleanly.",
+        },
+    ],
+    "pumpkin": [
+        {
+            "name": "Powdery Mildew",
+            "category": "Disease",
+            "symptoms": "White chalky fungal coating starting on shaded older leaves and causing premature vine senescence.",
+            "preventive_measures": "Provide wide vine spacing, avoid drought stress combined with high humidity, and remove old senescing basal leaves.",
+        },
+        {
+            "name": "Melon Fruit Fly & Pumpkin Beetle",
+            "category": "Pest",
+            "symptoms": "Larval feeding tunnels in young fruits causing rotting, or ragged holes on emerging cotyledons.",
+            "preventive_measures": "Wrap or shade delicate young fruits, hang pheromone/food bait traps at flowering, and destroy infested cull fruits.",
+        },
+    ],
+    "bottle_gourd": [
+        {
+            "name": "Downy Mildew",
+            "category": "Disease",
+            "symptoms": "Pale green to yellow angular spots bounded by leaf veins turning necrotic under high humidity.",
+            "preventive_measures": "Train vines onto overhead trellises/bowers, keep foliage dry, and clear weeds around vine bases.",
+        },
+        {
+            "name": "Fruit Fly & Red Pumpkin Beetle",
+            "category": "Pest",
+            "symptoms": "Resinous ooze and rotting cavities in young fruits or defoliated seedling leaves.",
+            "preventive_measures": "Use cue-lure traps from flowering onset, prune overcrowded shoots, and bag developing market fruits if needed.",
+        },
+    ],
+    "bitter_gourd": [
+        {
+            "name": "Melon Fruit Fly (Zeugodacus cucurbitae)",
+            "category": "Pest",
+            "symptoms": "Punctured young gourds exuding gummy fluid and curving or rotting internally from maggots.",
+            "preventive_measures": "Deploy cue-lure traps before female flowering, collect punctured fruits cleanly, and avoid leftover vine debris.",
+        },
+        {
+            "name": "Downy & Powdery Mildew",
+            "category": "Disease",
+            "symptoms": "Yellow angular patches or dusty white patches on leaves reducing fruit size and skin luster.",
+            "preventive_measures": "Grow vines on trellises with good ventilation, drip-irrigate root zones cleanly, and remove infected lower leaves.",
+        },
+    ],
+    "spinach": [
+        {
+            "name": "Cercospora Leaf Spot & Downy Mildew",
+            "category": "Disease",
+            "symptoms": "Small tan circular spots or pale yellow leaf patches with grayish-violet fuzz underneath.",
+            "preventive_measures": "Avoid dense over-seeding, water early morning so leaves dry quickly, and rotate leafy beds between cycles.",
+        },
+        {
+            "name": "Aphids & Leaf-Eating Caterpillars",
+            "category": "Pest",
+            "symptoms": "Curled tender leaves with aphids on undersides or chewed irregular holes in market foliage.",
+            "preventive_measures": "Inspect inner rosettes weekly, rinse early aphid colonies with water/neem soap where appropriate, and harvest promptly.",
+        },
+    ],
+    "beans": [
+        {
+            "name": "Pod Borer & Aphids",
+            "category": "Pest",
+            "symptoms": "Sticky curled young tips with black aphids, or round entry holes bored into young snap pods.",
+            "preventive_measures": "Scout flower buds and tender pods twice weekly, conserve ladybird predators, and harvest mature pods cleanly.",
+        },
+        {
+            "name": "Bean Rust & Anthracnose",
+            "category": "Disease",
+            "symptoms": "Reddish-brown powdery pustules on leaf undersides or sunken dark streaks on pods.",
+            "preventive_measures": "Use disease-free seed, avoid cultivating or harvesting when foliage is wet with dew/rain, and rotate crops.",
+        },
+    ],
+    "maize": [
+        {
+            "name": "Fall Armyworm & Stem Borer",
+            "category": "Pest",
+            "symptoms": "Ragged whorl leaf windows, sawdust-like frass in funnels, or 'dead-heart' drying of central shoots.",
+            "preventive_measures": "Sow synchronously, inspect whorls early from 15–45 days, maintain clean borders, and crush egg masses spotted during scouting.",
+        },
+        {
+            "name": "Turcicum Leaf Blight",
+            "category": "Disease",
+            "symptoms": "Long, cigar-shaped grayish-green to tan necrotic lesions along leaves during cool humid periods.",
+            "preventive_measures": "Select tolerant hybrids, avoid excess nitrogen, and incorporate or remove infected stover after harvest.",
+        },
+    ],
+    "pepper": [
+        {
+            "name": "Thrips & Mites (Leaf Curl)",
+            "category": "Pest",
+            "symptoms": "Curled, thickened young leaves and scarred buds reducing fruit set.",
+            "preventive_measures": "Use clean nursery transplants, install blue/yellow sticky traps, and avoid drought stress.",
+        },
+        {
+            "name": "Anthracnose & Bacterial Spot",
+            "category": "Disease",
+            "symptoms": "Water-soaked leaf spots or sunken circular spots on fruits under rain splash.",
+            "preventive_measures": "Mulch soil beds, irrigate at base, and rotate away from solanaceous crops.",
+        },
+    ],
+    "grape": [
+        {
+            "name": "Downy & Powdery Mildew",
+            "category": "Disease",
+            "symptoms": "Oily yellow leaf spots with white undersides or dusty white coating on berries causing cracking.",
+            "preventive_measures": "Prune canopy for sunlight penetration and airflow, train shoots cleanly, and monitor humidity after pruning.",
+        },
+        {
+            "name": "Thrips & Mealybugs",
+            "category": "Pest",
+            "symptoms": "Scabbed russeting on young berries or cottony white wax clusters inside fruit bunches.",
+            "preventive_measures": "Strip loose bark on cordons before pruning, control ant trails, and inspect flower panicles weekly.",
+        },
+    ],
+    "rice": [
+        {
+            "name": "Rice Blast & Sheath Blight",
+            "category": "Disease",
+            "symptoms": "Spindle-shaped lesions with gray centers on leaves/panicle necks or irregular bands on leaf sheaths.",
+            "preventive_measures": "Use tolerant varieties, avoid excessive nitrogen, and maintain proper spacing and periodic drainage.",
+        },
+        {
+            "name": "Brown Planthopper & Stem Borer",
+            "category": "Pest",
+            "symptoms": "Circular patches of dried 'hopperburn' plants or white unfilled panicles ('whiteheads').",
+            "preventive_measures": "Maintain balanced potash/nitrogen, allow intermittent field draining, and scout tiller bases regularly.",
+        },
+    ],
+    "wheat": [
+        {
+            "name": "Yellow/Brown Rust",
+            "category": "Disease",
+            "symptoms": "Rows of yellow-orange powdery pustules along leaves and stems during cool winter weather.",
+            "preventive_measures": "Plant regionally recommended rust-resistant cultivars on time and monitor field borders early.",
+        },
+        {
+            "name": "Aphids & Termites",
+            "category": "Pest",
+            "symptoms": "Clusters of sap-sucking aphids on emerging ears or patchy wilted plants damaged at crown roots.",
+            "preventive_measures": "Sow in timely moisture, maintain organic matter decomposition cleanly, and inspect earheads at heading.",
+        },
+    ],
+    "sugarcane": [
+        {
+            "name": "Red Rot",
+            "category": "Disease",
+            "symptoms": "Yellowing, drying top leaves with red internal stalk discoloration interrupted by white cross-bands.",
+            "preventive_measures": "Plant disease-free setts from healthy seed nurseries, avoid water stagnation, and rotate infected fields.",
+        },
+        {
+            "name": "Early Shoot Borer & Internode Borer",
+            "category": "Pest",
+            "symptoms": "Dried central shoots ('dead-hearts') in young crops or constricted bored stalk internodes.",
+            "preventive_measures": "Perform timely trash mulching and earthing-up, detri-leaf dry lower leaves, and set pheromone traps.",
+        },
+    ],
+    "cotton": [
+        {
+            "name": "Pink Bollworm & Whitefly",
+            "category": "Pest",
+            "symptoms": "Rosetted flowers, stained lint inside bolls, or sticky honeydew on leaves.",
+            "preventive_measures": "Sow timely short-duration cultivars, use pheromone traps, and terminate stalks cleanly on schedule.",
+        },
+        {
+            "name": "Alternaria Blight & Root Rot",
+            "category": "Disease",
+            "symptoms": "Concentric brown leaf spots or sudden wilting of scattered plants in waterlogged patches.",
+            "preventive_measures": "Ensure ridge drainage, balance potassium fertilization, and avoid continuous cotton monocropping.",
+        },
+    ],
+    "jute": [
+        {
+            "name": "Stem Rot (Macrophomina phaseolina)",
+            "category": "Disease",
+            "symptoms": "Dark brown spreading lesions near stem bases or collars causing wilting and lodging.",
+            "preventive_measures": "Ensure rapid surface drainage in monsoon rains, sow clean seed, and avoid dense unthinned stands.",
+        },
+        {
+            "name": "Semilooper & Bihar Hairy Caterpillar",
+            "category": "Pest",
+            "symptoms": "Defoliated young top shoots and chewed ragged leaf blades slowing vertical stem elongation.",
+            "preventive_measures": "Scout top canopies early in warm humid breaks, hand-remove egg clusters, and keep bunds free of weed hosts.",
+        },
+    ],
+}
+
 
 def _load_crop_knowledge() -> dict[str, dict[str, str]]:
     if not KNOWLEDGE_PATH.is_file():
@@ -318,6 +971,8 @@ def build_rule_based_advisory(
     growth_stage: str = "vegetative",
     soil_type: str = "loam",
     moisture_condition: str = "normal",
+    crop_source: str = "manual",
+    ai_confidence: float | None = None,
 ) -> dict[str, Any]:
     """Generate transparent, deterministic rule-based cultivation, irrigation & fertilizer advice."""
     knowledge = _load_crop_knowledge()
@@ -325,6 +980,7 @@ def build_rule_based_advisory(
     stage_key = growth_stage.strip().lower()
     soil_key = soil_type.strip().lower()
     moisture_key = moisture_condition.strip().lower()
+    source_key = (crop_source or "manual").strip().lower()
 
     if crop_key not in CROP_ADVISORY_RULES:
         raise ValueError(f"Unsupported crop '{crop}'.")
@@ -334,6 +990,8 @@ def build_rule_based_advisory(
         raise ValueError(f"Unsupported soil type '{soil_type}'.")
     if moisture_key not in MOISTURE_RULES:
         raise ValueError(f"Unsupported moisture condition '{moisture_condition}'.")
+    if source_key not in {"manual", "ai_identified"}:
+        raise ValueError(f"Unsupported crop_source '{crop_source}'.")
 
     crop_meta = knowledge.get(crop_key, {})
     crop_rules = CROP_ADVISORY_RULES[crop_key]
@@ -342,11 +1000,18 @@ def build_rule_based_advisory(
     moisture_rule = MOISTURE_RULES[moisture_key]
 
     display_name = crop_meta.get("display_name", crop_key.title())
+    source_label = "AI-Identified Crop" if source_key == "ai_identified" else "Manually Selected Crop"
+    validated_confidence: float | None = None
+    if source_key == "ai_identified" and ai_confidence is not None:
+        validated_confidence = round(float(ai_confidence), 2)
 
     return {
         "status": "ok",
         "recommendation_type": "rule_based",
         "is_ai_prediction": False,
+        "crop_source": source_key,
+        "crop_source_label": source_label,
+        "ai_confidence": validated_confidence,
         "disclaimer": (
             "Rule-based general agronomic guidance derived from crop, growth stage, "
             "soil type, and weather rules — not an AI prediction or soil-lab prescription."
@@ -356,6 +1021,7 @@ def build_rule_based_advisory(
             "growth_stage": stage_key,
             "soil_type": soil_key,
             "moisture_condition": moisture_key,
+            "crop_source": source_key,
         },
         "crop_overview": {
             "crop_id": crop_key,
@@ -384,8 +1050,17 @@ def build_rule_based_advisory(
                 "agriculture extension recommendation before field application."
             ),
         },
+        "pest_disease_guidance": {
+            "is_image_detection": False,
+            "note": (
+                "Common crop pest and disease reference guide with typical symptoms and "
+                "preventive measures — NOT an image-based disease diagnosis."
+            ),
+            "items": COMMON_PESTS_DISEASES.get(crop_key, []),
+        },
         "applied_rules": [
             f"Crop rule: {display_name}",
+            f"Crop source: {source_label}",
             f"Growth stage rule: {stage_rule['label']}",
             f"Soil drainage/retention rule: {soil_rule['label']}",
             f"Weather/moisture rule: {moisture_rule['label']}",
@@ -393,13 +1068,25 @@ def build_rule_based_advisory(
     }
 
 
+def _load_trained_classes() -> list[str]:
+    labels_path = PROJECT_ROOT / "machine_learning" / "models" / "crop_labels.json"
+    if not labels_path.is_file():
+        return []
+    try:
+        raw = json.loads(labels_path.read_text(encoding="utf-8"))
+        return [str(x).strip().lower() for x in raw if str(x).strip()] if isinstance(raw, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
 @advisory_bp.get("/api/advisory/options")
 def advisory_options():
     """Return available crops, growth stages, soil types, and moisture conditions."""
     knowledge = _load_crop_knowledge()
-    mvp_priority = ["maize", "tomato", "potato", "pepper", "grape"]
-    ordered_crops = [c for c in mvp_priority if c in CROP_ADVISORY_RULES] + [
-        c for c in CROP_ADVISORY_RULES if c not in mvp_priority
+    trained_classes = _load_trained_classes()
+    trained_set = set(trained_classes)
+    ordered_crops = [c for c in trained_classes if c in CROP_ADVISORY_RULES] + [
+        c for c in CROP_ADVISORY_RULES if c not in trained_set
     ]
     return jsonify({
         "recommendation_type": "rule_based",
@@ -408,7 +1095,7 @@ def advisory_options():
             {
                 "id": crop_id,
                 "label": knowledge.get(crop_id, {}).get("display_name", crop_id.title()),
-                "in_trained_model": crop_id in mvp_priority,
+                "in_trained_model": crop_id in trained_set,
             }
             for crop_id in ordered_crops
         ],
@@ -436,6 +1123,17 @@ def get_advisory():
     growth_stage = (payload.get("growth_stage") or "vegetative").strip()
     soil_type = (payload.get("soil_type") or "loam").strip()
     moisture_condition = (payload.get("moisture_condition") or "normal").strip()
+    crop_source = (payload.get("crop_source") or "manual").strip()
+    raw_conf = payload.get("ai_confidence")
+    ai_confidence: float | None = None
+    if raw_conf is not None and str(raw_conf).strip() != "":
+        try:
+            ai_confidence = float(raw_conf)
+        except (TypeError, ValueError):
+            return jsonify({
+                "status": "validation_error",
+                "error": "ai_confidence must be a numeric percentage.",
+            }), 400
 
     try:
         advisory = build_rule_based_advisory(
@@ -443,6 +1141,8 @@ def get_advisory():
             growth_stage=growth_stage,
             soil_type=soil_type,
             moisture_condition=moisture_condition,
+            crop_source=crop_source,
+            ai_confidence=ai_confidence,
         )
     except ValueError as exc:
         return jsonify({

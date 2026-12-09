@@ -6,17 +6,49 @@
   ],
   "pixel_range": "0_255",
   "classes": [
-    "grape",
-    "maize",
-    "pepper",
+    "beans",
+    "beetroot",
+    "bitter_gourd",
+    "bottle_gourd",
+    "brinjal",
+    "cabbage",
+    "capsicum",
+    "carrot",
+    "cauliflower",
+    "chilli",
+    "cucumber",
+    "okra",
     "potato",
+    "pumpkin",
+    "radish",
+    "spinach",
     "tomato"
   ],
-  "dataset_splits": {
-    "train": 850,
-    "validation": 0,
-    "test": 150
+  "class_indices": {
+    "beans": 0,
+    "beetroot": 1,
+    "bitter_gourd": 2,
+    "bottle_gourd": 3,
+    "brinjal": 4,
+    "cabbage": 5,
+    "capsicum": 6,
+    "carrot": 7,
+    "cauliflower": 8,
+    "chilli": 9,
+    "cucumber": 10,
+    "okra": 11,
+    "potato": 12,
+    "pumpkin": 13,
+    "radish": 14,
+    "spinach": 15,
+    "tomato": 16
   },
-  "test_accuracy": 0.8667,
-  "trained_at_utc": "2026-12-03T06:32:35.310513+00:00"
+  "confidence_threshold": 0.45,
+  "dataset_splits": {
+    "train": 3570,
+    "validation": 765,
+    "test": 765
+  },
+  "test_accuracy": 0.9725,
+  "trained_at_utc": "2026-12-07T08:09:37.982074+00:00"
 }

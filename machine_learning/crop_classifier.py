@@ -232,6 +232,13 @@ class CropClassifierService:
                 f"Model output size ({scores.size}) does not match label count ({len(labels)})."
             )
 
+        class_indices = metadata.get("class_indices")
+        if isinstance(class_indices, dict):
+            expected_by_idx = [cls for cls, _ in sorted(class_indices.items(), key=lambda item: int(item[1]))]
+            if expected_by_idx != labels:
+                raise ValueError("model_metadata.json class_indices does not match crop_labels.json.")
+
+        confidence_threshold = float(metadata.get("confidence_threshold", 0.0) or 0.0)
         ranked_indices = np.argsort(scores)[::-1]
         best_idx = int(ranked_indices[0])
         raw_label = labels[best_idx]
@@ -252,18 +259,40 @@ class CropClassifierService:
             for idx in ranked_indices[:3]
         ]
 
+        if confidence_threshold > 0.0 and confidence < confidence_threshold:
+            pct = round(confidence * 100, 2)
+            thr_pct = round(confidence_threshold * 100, 2)
+            return {
+                "model_available": True,
+                "status": "unknown",
+                "is_unknown": True,
+                "predicted_crop": "Unknown / Unsupported Image",
+                "raw_label": None,
+                "confidence": pct,
+                "confidence_threshold": thr_pct,
+                "top_predictions": top_predictions,
+                "crop_info": None,
+                "message": (
+                    f"Top confidence ({pct}%) is below the {thr_pct}% threshold. "
+                    "The uploaded image does not reliably match a supported vegetable class."
+                ),
+            }
+
         return {
             "model_available": True,
             "status": "predicted",
+            "is_unknown": False,
             "predicted_crop": metadata_entry.get("display_name", raw_label),
             "raw_label": raw_label,
             "confidence": round(confidence * 100, 2),
+            "confidence_threshold": round(confidence_threshold * 100, 2),
             "top_predictions": top_predictions,
             "crop_info": {
                 "crop_information": metadata_entry.get(
                     "crop_information",
                     "Detailed agronomic summary for this crop is not yet catalogued.",
                 ),
+                "soil_preference": metadata_entry.get("soil_preference", "Not catalogued"),
                 "growth_duration": metadata_entry.get("growth_duration", "Not catalogued"),
                 "cultivation_season": metadata_entry.get("cultivation_season", "Not catalogued"),
                 "harvesting_period": metadata_entry.get("harvesting_period", "Not catalogued"),

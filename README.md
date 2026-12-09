@@ -53,24 +53,43 @@ Open **http://127.0.0.1:5000** in your browser.
 
 ## Features & Current Status
 
-- **Crop Identification (`/crop-identification`):** MobileNetV2 classifier supporting **5 classes** (`grape`, `maize`, `pepper`, `potato`, `tomato`) trained on PlantVillage (CC BY-SA 3.0) + PlantDoc (CC BY 4.0), with optional prediction logging to Supabase (`crop_records`).
-- **Rule-Based Cultivation, Irrigation & Fertilizer Advisory (`/`):** Deterministic agronomic guidelines (`recommendation_type: "rule_based"`, non-AI) with Supabase persistence (`advisory_records`).
-- **Disease Detection:** Marked **Coming Soon** in the dashboard (no verified model trained yet).
-- **Soil Analysis:** Marked **Coming Soon** in the dashboard (no soil lab/sensor integration yet).
+- **Crop Identification (`/crop-identification`):** MobileNetV2 classifier supporting **17 vegetable classes** (`beans`, `beetroot`, `bitter_gourd`, `bottle_gourd`, `brinjal`, `cabbage`, `capsicum`, `carrot`, `cauliflower`, `chilli`, `cucumber`, `okra`, `potato`, `pumpkin`, `radish`, `spinach`, `tomato`) trained on a balanced `5,100`-image dataset (`300`/class), with a `45%` confidence threshold (`Unknown / Unsupported Image`), verified crop knowledge fields (soil profile, season, growing duration, harvesting period), manual crop selection fallback when identification fails, and Supabase logging (`crop_records`).
+  - *Model Backups Preserved:* `machine_learning/models/backup_5class/` (original 5-class backup) and `machine_learning/models/backup_17class/` (current 17-class snapshot).
+- **Rule-Based Cultivation, Irrigation, Fertilizer & Pest/Disease Reference Advisory (`/`):** Deterministic agronomic guidelines (`recommendation_type: "rule_based"`, non-AI) distinguishing `Manually Selected Crop` vs `AI-Identified Crop`, including crop-specific soil preferences, growing duration, harvest period, cultivation steps, growth-stage irrigation schedules, fertilizer guidelines, and **common pest/disease reference information (symptoms & preventive measures — NOT image-based disease detection)**, persisted to `advisory_records`.
+- **Coming Soon Dashboard Modules:** **Disease Detection**, **Soil Analysis**, **Crop Recommendation**, **Crop Growth Calendar**, **Market Analysis**, and **Farmer Assistant** are clearly marked **Coming Soon** with inline status feedback and no fabricated predictions.
+
+## Known Limitations
+
+- **Excluded Vegetables:** `onion`, `ridge_gourd` (`smooth_luffa` omitted), `peas`, and `sweet_corn` are not included until clean, accurately labelled datasets are available.
+- **No Image-Based Disease Detection or Soil Lab Analysis:** Plant disease diagnosis from uploaded leaf photos and laboratory soil NPK/pH testing remain **Coming Soon**; current pest/disease guidance is crop-level reference documentation only.
+- **Out-of-Distribution Studio Leaf Edge Case:** Unsupported PlantVillage studio gray-background leaves (such as archived `Grape`) can still cross-trigger `Tomato` (`98.27%`) due to background/leaf texture overlap, while field-style unsupported crops (such as `Maize`) are rejected below `45%` as `Unknown / Unsupported Image` with manual fallback.
+- **Supabase RLS Scope:** Using the publishable `anon` key (`SUPABASE_KEY`), `POST /api/crop-identification` and `POST /api/advisory` persist records (`db_saved: true`), whereas `POST /api/users` and `GET /api/records/recent` return `403 forbidden` unless a server-side `SUPABASE_SERVICE_ROLE_KEY` or user authentication is configured.
 
 ## Held-Out Model Evaluation (`machine_learning/reports/crop_evaluation_report.json`)
 
-Evaluated on **150 held-out test images** (`850` train / `150` test split, `30` test images per class):
+Evaluated on **765 held-out test images** (`3,570` train / `765` validation / `765` test split; `45` test images per class):
 
-- **Accuracy:** `86.67%` (`0.8667`)
-- **Macro Precision:** `87.02%` (`0.8702`) | **Macro Recall:** `86.67%` (`0.8667`) | **Macro F1-Score:** `86.65%` (`0.8665`)
+- **Accuracy:** `97.25%` (`0.9725`, `744 / 765` correct)
+- **Macro Precision:** `97.32%` | **Macro Recall:** `97.25%` | **Macro F1-Score:** `97.27%`
 
 | Class | Precision | Recall | F1-Score | Support |
 | :--- | :---: | :---: | :---: | :---: |
-| `grape` | 96.55% | 93.33% | 94.92% | 30 |
-| `maize` | 100.00% | 96.67% | 98.31% | 30 |
-| `pepper` | 80.65% | 83.33% | 81.97% | 30 |
-| `potato` | 77.14% | 90.00% | 83.08% | 30 |
-| `tomato` | 80.77% | 70.00% | 75.00% | 30 |
+| `beans` | 100.00% | 100.00% | 100.00% | 45 |
+| `beetroot` | 97.83% | 100.00% | 98.90% | 45 |
+| `bitter_gourd` | 100.00% | 97.78% | 98.88% | 45 |
+| `bottle_gourd` | 100.00% | 100.00% | 100.00% | 45 |
+| `brinjal` | 100.00% | 100.00% | 100.00% | 45 |
+| `cabbage` | 100.00% | 100.00% | 100.00% | 45 |
+| `capsicum` | 83.33% | 88.89% | 86.02% | 45 |
+| `carrot` | 100.00% | 100.00% | 100.00% | 45 |
+| `cauliflower` | 97.83% | 100.00% | 98.90% | 45 |
+| `chilli` | 100.00% | 95.56% | 97.73% | 45 |
+| `cucumber` | 100.00% | 97.78% | 98.88% | 45 |
+| `okra` | 97.78% | 97.78% | 97.78% | 45 |
+| `potato` | 93.48% | 95.56% | 94.51% | 45 |
+| `pumpkin` | 100.00% | 100.00% | 100.00% | 45 |
+| `radish` | 100.00% | 100.00% | 100.00% | 45 |
+| `spinach` | 91.30% | 93.33% | 92.31% | 45 |
+| `tomato` | 92.86% | 86.67% | 89.66% | 45 |
 
-- Raw datasets (including archived `Maize` and `Grape` under `datasets/non_vegetable_archive/`) and `.keras` model weights are excluded from Git via `.gitignore`. See [`datasets/DATASET_STATUS_11_VEGETABLES.md`](datasets/DATASET_STATUS_11_VEGETABLES.md) for the 11-vegetable expansion audit.
+- Raw datasets (including `datasets/vegetables_balanced/`, `datasets/raw_cache/`, archived `Maize`/`Grape`) and `.keras` model weights are excluded from Git via `.gitignore`; see [`datasets/ATTRIBUTION.md`](datasets/ATTRIBUTION.md) for dataset sources and licenses.

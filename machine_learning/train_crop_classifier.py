@@ -61,18 +61,19 @@ def build_mobilenetv2_model(num_classes: int) -> tuple[tf.keras.Model, tf.keras.
 
 def train(
     dataset_dir: Path,
-    epochs_head: int = 12,
-    epochs_finetune: int = 8,
+    epochs_head: int = 15,
+    epochs_finetune: int = 10,
     batch_size: int = 32,
     seed: int = 42,
     skip_finetune: bool = False,
+    confidence_threshold: float = 0.45,
 ) -> None:
     """Validate dataset, train MobileNetV2 in two stages, evaluate, and save artifacts."""
     tf.keras.utils.set_random_seed(seed)
 
     splits = discover_and_split_dataset(
         dataset_dir,
-        val_ratio=0.0,
+        val_ratio=0.15,
         test_ratio=0.15,
         random_seed=seed,
         min_images_per_class=100,
@@ -196,6 +197,8 @@ def train(
         "input_size": list(INPUT_SIZE),
         "pixel_range": "0_255",
         "classes": splits.class_names,
+        "class_indices": {cls_name: idx for idx, cls_name in enumerate(splits.class_names)},
+        "confidence_threshold": round(float(confidence_threshold), 4),
         "dataset_splits": {
             "train": len(splits.train_paths),
             "validation": len(splits.val_paths),
@@ -213,10 +216,11 @@ def train(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train AgriSense AI Crop Identification CNN.")
     parser.add_argument("--dataset-dir", type=Path, default=DEFAULT_DATASET_DIR)
-    parser.add_argument("--epochs-head", type=int, default=12)
-    parser.add_argument("--epochs-finetune", type=int, default=8)
+    parser.add_argument("--epochs-head", type=int, default=15)
+    parser.add_argument("--epochs-finetune", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--confidence-threshold", type=float, default=0.45)
     parser.add_argument("--skip-finetune", action="store_true")
     args = parser.parse_args()
 
@@ -227,6 +231,7 @@ def main() -> None:
         batch_size=args.batch_size,
         seed=args.seed,
         skip_finetune=args.skip_finetune,
+        confidence_threshold=args.confidence_threshold,
     )
 
 

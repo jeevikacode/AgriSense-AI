@@ -63,8 +63,8 @@ def _is_permission_error(exc: Exception) -> bool:
 
 @lru_cache(maxsize=1)
 def _cached_client(url: str, key: str) -> Any:
-    from supabase import create_client
-    return create_client(url, key)
+    from supabase import ClientOptions, create_client
+    return create_client(url, key, options=ClientOptions(postgrest_client_timeout=8))
 
 
 def get_supabase_client() -> Any | None:

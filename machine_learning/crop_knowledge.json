@@ -4,69 +4,199 @@
     "crop_information": "Versatile warm-season cereal crop grown for grain, silage, and fodder.",
     "growth_duration": "90 – 120 days",
     "cultivation_season": "Kharif (June – July) and Rabi / Zaid with irrigation",
-    "harvesting_period": "September – October (Kharif) or February – April (Rabi)"
+    "harvesting_period": "September – October (Kharif) or February – April (Rabi)",
+    "soil_preference": "Well-drained fertile loamy or silty loam soils (neutral pH ~6.0–7.5)."
   },
   "tomato": {
     "display_name": "Tomato",
     "crop_information": "Warm-season solanaceous vegetable crop grown widely in open fields and polyhouses.",
     "growth_duration": "90 – 120 days from transplanting",
     "cultivation_season": "Year-round in mild climates; major plantings in June – July and October – November",
-    "harvesting_period": "60 – 75 days after transplanting, continuing over several pickings"
+    "harvesting_period": "60 – 75 days after transplanting, continuing over several pickings",
+    "soil_preference": "Well-drained sandy loam to rich loam (pH ~6.0–7.0) with good organic matter."
+  },
+  "capsicum": {
+    "display_name": "Capsicum (Bell Pepper)",
+    "crop_information": "Warm-season sweet pepper grown in open fields and shade-nets for crisp fruits.",
+    "growth_duration": "90 – 120 days from transplanting",
+    "cultivation_season": "August – October and January – February (open field) or year-round under protected cultivation",
+    "harvesting_period": "60 – 75 days after transplanting across multiple pickings",
+    "soil_preference": "Fertile, well-drained loamy soil rich in organic matter (pH ~6.0–7.0)."
+  },
+  "brinjal": {
+    "display_name": "Brinjal (Eggplant)",
+    "crop_information": "Hardy warm-season solanaceous vegetable grown year-round across tropical and subtropical plains.",
+    "growth_duration": "110 – 140 days from transplanting",
+    "cultivation_season": "Kharif (June – July), Rabi (October – November), and Summer (February – March)",
+    "harvesting_period": "60 – 75 days after transplanting, picked every 4 – 5 days while tender",
+    "soil_preference": "Deep fertile sandy loam to clay loam with good drainage (pH ~5.5–6.8)."
+  },
+  "chilli": {
+    "display_name": "Chilli Pepper",
+    "crop_information": "Warm-season spice and vegetable crop grown for green pods and dried red chillies.",
+    "growth_duration": "120 – 150 days from transplanting",
+    "cultivation_season": "Kharif (June – July) and Rabi / Summer irrigated plantings",
+    "harvesting_period": "65 – 80 days after transplanting for green pods; 90 – 110 days for ripe red pods",
+    "soil_preference": "Well-drained loamy soil rich in organic matter (pH ~6.0–7.0); avoid waterlogged clays."
+  },
+  "okra": {
+    "display_name": "Okra (Ladies Finger)",
+    "crop_information": "Fast-growing warm-season malvaceous vegetable valued for tender green pods.",
+    "growth_duration": "90 – 105 days",
+    "cultivation_season": "Spring-Summer (February – March) and Kharif (June – July)",
+    "harvesting_period": "45 – 55 days after sowing, harvested every 2 – 3 days",
+    "soil_preference": "Fertile sandy loam to clay loam with good drainage (pH ~6.0–6.8)."
+  },
+  "cabbage": {
+    "display_name": "Cabbage",
+    "crop_information": "Cool-season cole crop forming dense, leafy heads in well-drained fertile soils.",
+    "growth_duration": "85 – 115 days from transplanting",
+    "cultivation_season": "September – November in plains; April – July in hilly temperate zones",
+    "harvesting_period": "75 – 100 days after transplanting once heads become firm and compact",
+    "soil_preference": "Moisture-retentive sandy loam to clay loam rich in organic matter (pH ~6.0–6.8)."
+  },
+  "cauliflower": {
+    "display_name": "Cauliflower",
+    "crop_information": "Cool-season cruciferous vegetable grown for tender white curds.",
+    "growth_duration": "90 – 120 days from transplanting (early to late maturity groups)",
+    "cultivation_season": "July – November in plains depending on early, mid, or late variety",
+    "harvesting_period": "70 – 110 days after transplanting before curds loosen",
+    "soil_preference": "Deep fertile loamy soil with good drainage and organic matter (pH ~6.0–7.0)."
+  },
+  "cucumber": {
+    "display_name": "Cucumber",
+    "crop_information": "Warm-season trailing cucurbit grown for crisp salad and pickling fruits.",
+    "growth_duration": "55 – 75 days",
+    "cultivation_season": "Summer (January – March) and Kharif (June – July)",
+    "harvesting_period": "45 – 55 days after sowing across frequent pickings",
+    "soil_preference": "Well-drained sandy loam to loamy soil rich in humus (pH ~6.0–7.0)."
+  },
+  "pumpkin": {
+    "display_name": "Pumpkin",
+    "crop_information": "Vigorous warm-season trailing cucurbit prized for long-keeping mature fruits.",
+    "growth_duration": "100 – 125 days",
+    "cultivation_season": "Summer (January – March) and Kharif (June – July)",
+    "harvesting_period": "90 – 120 days after sowing when rind hardens and peduncle dries",
+    "soil_preference": "Deep fertile sandy loam with good organic matter and drainage (pH ~6.0–7.0)."
+  },
+  "bottle_gourd": {
+    "display_name": "Bottle Gourd",
+    "crop_information": "Fast-growing climbing cucurbit producing tender elongated green gourds.",
+    "growth_duration": "95 – 120 days",
+    "cultivation_season": "Summer (February – March) and Kharif (June – July)",
+    "harvesting_period": "55 – 70 days after sowing while fruits are tender and glossy",
+    "soil_preference": "Well-drained sandy loam rich in organic matter (pH ~6.0–7.0)."
+  },
+  "bitter_gourd": {
+    "display_name": "Bitter Gourd",
+    "crop_information": "Warm-season trellised cucurbit grown for ridged, nutrient-rich tender fruits.",
+    "growth_duration": "95 – 115 days",
+    "cultivation_season": "Summer (February – March) and Kharif (June – July)",
+    "harvesting_period": "55 – 65 days after sowing when fruits are young and green",
+    "soil_preference": "Fertile, well-drained sandy loam to loam (pH ~6.0–7.0)."
+  },
+  "carrot": {
+    "display_name": "Carrot",
+    "crop_information": "Cool-season root vegetable needing deep, stone-free sandy loam soil.",
+    "growth_duration": "80 – 100 days",
+    "cultivation_season": "August – November in plains; March – July in hills",
+    "harvesting_period": "75 – 95 days after sowing when roots reach full color and size",
+    "soil_preference": "Deep, loose, stone-free sandy loam or silt loam (pH ~6.0–6.8); avoid clods/fresh manure."
+  },
+  "radish": {
+    "display_name": "Radish",
+    "crop_information": "Quick-maturing cool-season root crop suited to raised beds and fine tilth.",
+    "growth_duration": "30 – 55 days",
+    "cultivation_season": "August – January in plains (heat-tolerant types earlier)",
+    "harvesting_period": "30 – 50 days after sowing before roots turn pithy",
+    "soil_preference": "Loose, friable, well-drained sandy loam (pH ~6.0–7.0)."
+  },
+  "beetroot": {
+    "display_name": "Beetroot",
+    "crop_information": "Cool-season taproot vegetable rich in pigments and suited to friable loam.",
+    "growth_duration": "65 – 85 days",
+    "cultivation_season": "September – November in plains; March – June in hills",
+    "harvesting_period": "60 – 80 days after sowing when roots reach ~5 – 7 cm diameter",
+    "soil_preference": "Deep, friable sandy loam to loam rich in organic matter (pH ~6.0–7.5)."
+  },
+  "spinach": {
+    "display_name": "Spinach (Leafy Greens)",
+    "crop_information": "Fast-growing leafy vegetable suited to fertile, moisture-retentive loam.",
+    "growth_duration": "35 – 65 days (multi-cut harvest)",
+    "cultivation_season": "September – February in plains; year-round in mild/humid tropics for Malabar/water types",
+    "harvesting_period": "25 – 35 days for first cut, repeating every 12 – 15 days",
+    "soil_preference": "Fertile, moisture-retentive loamy soil rich in organic matter (pH ~6.0–7.0)."
+  },
+  "beans": {
+    "display_name": "Beans (French / Yardlong / Pod Beans)",
+    "crop_information": "Short-duration leguminous vegetable fixing atmospheric nitrogen and producing tender pods.",
+    "growth_duration": "60 – 85 days",
+    "cultivation_season": "August – October and January – February in mild climates",
+    "harvesting_period": "45 – 60 days after sowing while pods snap cleanly",
+    "soil_preference": "Well-drained loamy soil with neutral pH (~6.0–7.0); avoid saline or waterlogged fields."
   },
   "potato": {
     "display_name": "Potato",
     "crop_information": "Cool-season tuber crop cultivated in well-drained sandy loam to loamy soils.",
     "growth_duration": "80 – 110 days (varies by early or main-season cultivar)",
     "cultivation_season": "Rabi (October – November planting in Indian plains) or March – April in hills",
-    "harvesting_period": "January – March (plains) or July – September (hills)"
+    "harvesting_period": "January – March (plains) or July – September (hills)",
+    "soil_preference": "Loose, friable, well-drained sandy loam or loam (pH ~5.5–6.5) free of waterlogging."
   },
   "pepper": {
     "display_name": "Pepper (Bell Pepper / Capsicum)",
     "crop_information": "Warm-season solanaceous vegetable and spice crop suited to fertile, well-drained loam.",
     "growth_duration": "90 – 120 days from transplanting",
     "cultivation_season": "August – October and January – February (open field) or year-round under protected cultivation",
-    "harvesting_period": "60 – 75 days after transplanting, harvested across multiple pickings"
+    "harvesting_period": "60 – 75 days after transplanting, harvested across multiple pickings",
+    "soil_preference": "Fertile, well-drained loamy soil rich in organic matter (pH ~6.0–7.0)."
   },
   "grape": {
     "display_name": "Grape",
     "crop_information": "Perennial woody vine crop cultivated for table fruit, raisins, and juice processing.",
     "growth_duration": "120 – 150 days from pruning to fruit maturity per fruiting cycle",
     "cultivation_season": "October pruning (fruit pruning) and April pruning (foundation pruning) in tropical India",
-    "harvesting_period": "January – April (main harvest window in peninsular India)"
+    "harvesting_period": "January – April (main harvest window in peninsular India)",
+    "soil_preference": "Well-drained deep loamy to sandy-loam soil (pH ~6.5–7.5) with low salinity."
   },
   "rice": {
     "display_name": "Rice (Paddy)",
     "crop_information": "Staple cereal crop grown across irrigated wetlands and rainfed lowland fields.",
     "growth_duration": "100 – 150 days (varies by short-, medium-, or long-duration cultivar)",
     "cultivation_season": "Kharif (June – November) and Rabi / Navarai in irrigated regions",
-    "harvesting_period": "September – January (main Kharif) or March – May (summer crop)"
+    "harvesting_period": "September – January (main Kharif) or March – May (summer crop)",
+    "soil_preference": "Clayey loam to alluvial soils with good water-holding capacity (pH ~5.5–7.0)."
   },
   "wheat": {
     "display_name": "Wheat",
     "crop_information": "Cool-season cereal crop cultivated primarily in well-drained loamy soils.",
     "growth_duration": "110 – 130 days",
     "cultivation_season": "Rabi (October – December sowing)",
-    "harvesting_period": "March – April"
+    "harvesting_period": "March – April",
+    "soil_preference": "Well-drained loamy to clay-loam soils (pH ~6.0–7.5)."
   },
   "sugarcane": {
     "display_name": "Sugarcane",
     "crop_information": "Long-duration tropical grass cultivated for sucrose and jaggery production.",
     "growth_duration": "10 – 18 months",
     "cultivation_season": "Main planting in January – March or October – November",
-    "harvesting_period": "December – April"
+    "harvesting_period": "December – April",
+    "soil_preference": "Deep, well-drained loamy soil rich in organic matter (pH ~6.5–7.5)."
   },
   "cotton": {
     "display_name": "Cotton",
     "crop_information": "Major natural fiber cash crop suited to deep black and alluvial soils.",
     "growth_duration": "150 – 180 days",
     "cultivation_season": "Kharif (April – July sowing depending on region)",
-    "harvesting_period": "October – January (picked across multiple flushes)"
+    "harvesting_period": "October – January (picked across multiple flushes)",
+    "soil_preference": "Deep black cotton soil (vertisols) or well-drained alluvial loam (pH ~6.0–8.0)."
   },
   "jute": {
     "display_name": "Jute",
     "crop_information": "Bast fiber cash crop cultivated in warm, humid alluvial plains with high rainfall.",
     "growth_duration": "120 – 150 days",
     "cultivation_season": "Kharif / Pre-monsoon (March – May sowing)",
-    "harvesting_period": "July – September (at early pod formation stage for best fiber quality)"
+    "harvesting_period": "July – September (at early pod formation stage for best fiber quality)",
+    "soil_preference": "Fertile alluvial sandy loam to clay loam with warm humid climate (pH ~6.0–7.5)."
   }
 }
